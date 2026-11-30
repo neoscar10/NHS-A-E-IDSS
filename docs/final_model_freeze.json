@@ -1,0 +1,258 @@
+{
+  "schema_version": "1.0",
+  "freeze_date_utc": "2026-11-29",
+  "stage": "phase_b_step_10a_final_model_freeze_proposal",
+  "freeze_status": "pending_team_approval",
+  "integration_status": "blocked_pending_pr_merges_to_main",
+  "test_evaluated": false,
+  "integration_blockers": [
+    "Step 9 Ridge/HGB validation files on local branch 'adamu/ridge-hgb-validation' are uncommitted, unpushed, and not yet merged into 'main'.",
+    "Random Forest validation branch 'origin/feature/random-forest-forecasting' (commit 15f13bc) is pushed remotely but not yet merged into 'main' (zero file conflicts with Step 9).",
+    "Formal team approval of this freeze record is required before updating freeze_status and executing Step 10B on the 2026 test set."
+  ],
+  "git_provenance": {
+    "repository": "https://github.com/neoscar10/NHS-A-E-IDSS",
+    "main_commit": "db2a925b1d0b4d4394d87644293821443cc6c830",
+    "origin_main_commit": "db2a925b1d0b4d4394d87644293821443cc6c830",
+    "ridge_hgb_branch": "adamu/ridge-hgb-validation",
+    "ridge_hgb_commit": "UNCOMMITTED_WORKING_TREE_ON_db2a925",
+    "random_forest_branch": "origin/feature/random-forest-forecasting",
+    "random_forest_commit": "15f13bcd6bfacf881bf258f64a9530b71196fd10"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "pyarrow": "24.0.0",
+    "pytest": "9.2.0"
+  },
+  "dataset_provenance": {
+    "manifest_path": "docs/model_input_manifest.json",
+    "m06_run_id": "20261121T204848Z_03520dac",
+    "m06_csv_path": ".work/rebuild/data/processed/m06/20261121T204848Z_03520dac/ae_provider_calendar_final.csv",
+    "m06_csv_sha256": "16500cdcd05cb1cd4cac4e8b6b973c5586770696c2cf115f5157b9051a146aef",
+    "feature_metadata_path": "outputs/features/feature_metadata.json",
+    "feature_csv_path": "outputs/features/m06_historical_features.csv",
+    "feature_csv_sha256": "adfd18831c2d6e4151f9739fa387f0496f8438b3cbe0cbadba3314d7fe626d14",
+    "feature_rows": 5599,
+    "source_baseline_sha256": "b24521ff058f2ae127585663bdfe1e0f8d1156424339c04a345dbf60f9bcb431",
+    "source_files_verified": 57
+  },
+  "target_column": "target_type1_attendances",
+  "canonical_feature_set": {
+    "feature_set_name": "core_13",
+    "feature_count": 13,
+    "ordered_columns": [
+      "type1_origin",
+      "type1_origin_lag_1",
+      "type1_origin_lag_2",
+      "type1_origin_lag_3",
+      "type1_origin_lag_12",
+      "type1_target_lag_12",
+      "type1_origin_roll_mean_3",
+      "type1_origin_roll_mean_6",
+      "type1_origin_roll_mean_12",
+      "target_month",
+      "target_days_in_month",
+      "target_month_sin",
+      "target_month_cos"
+    ],
+    "excluded_optional_features": [
+      "type1_emergency_admissions_origin",
+      "type1_emergency_admissions_roll_mean_3",
+      "type1_admission_rate_origin",
+      "type1_over_4hrs_origin",
+      "type1_within_4hrs_rate_origin",
+      "type1_within_4hrs_rate_roll_mean_3"
+    ],
+    "prohibited_columns_enforced": true
+  },
+  "prediction_and_scoring_policy": {
+    "clip_non_negative": true,
+    "preserve_raw_prediction": true,
+    "metrics": ["mae", "rmse", "wape_pct"],
+    "wape_definition": "100 * sum(abs(actual - prediction)) / sum(abs(actual)) over pooled common population",
+    "reused_functions": {
+      "feature_loader": "src.models.evaluation_splits.load_verified_features",
+      "split_assigner": "src.models.evaluation_splits.assign_chronological_splits",
+      "expanding_window_iterator": "src.models.evaluation_splits.iter_expanding_window_splits",
+      "training_fold_selector": "src.models.supervised_models.select_training_fold",
+      "model_fitter": "src.models.supervised_models.fit_model",
+      "model_predictor": "src.models.supervised_models.predict_with_model",
+      "baseline_latest_published": "src.models.baselines.predict_latest_published",
+      "baseline_seasonal_naive": "src.models.baselines.predict_seasonal_naive",
+      "metric_calculator": "src.models.baselines.compute_regression_metrics"
+    }
+  },
+  "frozen_supervised_models": {
+    "ridge": {
+      "owner": "Adamu",
+      "configuration_id": "ridge_alpha_100__core_13",
+      "model_name": "ridge",
+      "estimator_class": "sklearn.linear_model.Ridge",
+      "pipeline_steps": ["StandardScaler", "Ridge"],
+      "preprocessing": "StandardScaler fitted strictly inside each monthly training fold Pipeline",
+      "feature_set": "core_13",
+      "hyperparameters": {
+        "alpha": 100.0
+      },
+      "random_seed": null,
+      "determinism_note": "Deterministic closed-form/SVD solver",
+      "selection_source": "2025 expanding-window validation (1,452 observations, 121 providers)"
+    },
+    "hist_gradient_boosting": {
+      "owner": "Adamu",
+      "configuration_id": "hgb_b_smaller_trees__core_13",
+      "model_name": "hist_gradient_boosting",
+      "estimator_class": "sklearn.ensemble.HistGradientBoostingRegressor",
+      "pipeline_steps": ["HistGradientBoostingRegressor"],
+      "preprocessing": "None (unscaled numeric predictors)",
+      "feature_set": "core_13",
+      "hyperparameters": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "early_stopping": false,
+        "random_state": 42
+      },
+      "random_seed": 42,
+      "determinism_note": "Deterministic with fixed random_state=42 and early_stopping=False",
+      "selection_source": "2025 expanding-window validation (1,452 observations, 121 providers)"
+    },
+    "random_forest": {
+      "owner": "Random Forest Teammate",
+      "configuration_id": "rf_tuned_depth12_leaf3__core_13",
+      "model_name": "random_forest",
+      "estimator_class": "sklearn.ensemble.RandomForestRegressor",
+      "pipeline_steps": ["RandomForestRegressor"],
+      "preprocessing": "None (unscaled numeric predictors)",
+      "feature_set": "core_13",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 3,
+        "max_features": 1.0,
+        "bootstrap": true,
+        "random_state": 42,
+        "n_jobs": 2
+      },
+      "random_seed": 42,
+      "determinism_note": "Reproduced independently to 4 decimal places; n_jobs=2 vs n_jobs=1 differs by at most 7.28e-12 due to parallel floating-point summation order.",
+      "selection_source": "2025 expanding-window validation on origin/feature/random-forest-forecasting (commit 15f13bc; 1,452 observations, 121 providers)"
+    }
+  },
+  "frozen_baselines": {
+    "latest_published_t_minus_2": {
+      "display_name": "Latest-published attendance (T - 2)",
+      "source_column": "type1_origin",
+      "formula": "y_hat(T) = y(T - 2)"
+    },
+    "seasonal_naive_t_minus_12": {
+      "display_name": "Seasonal naive (T - 12)",
+      "source_column": "type1_target_lag_12",
+      "formula": "y_hat(T) = y(T - 12)"
+    }
+  },
+  "verified_2025_validation_scorecard": {
+    "partition": "validation",
+    "target_period_start": "2025-01",
+    "target_period_end": "2025-12",
+    "completed_folds": 12,
+    "scored_observations": 1452,
+    "distinct_providers": 121,
+    "excluded_absent_targets": 2,
+    "prediction_level_key_parity_verified": true,
+    "entries": [
+      {
+        "rank_by_mae": 1,
+        "approach": "Histogram Gradient Boosting (HGB-B)",
+        "configuration_id": "hgb_b_smaller_trees__core_13",
+        "feature_set": "core_13",
+        "mae": 520.8078,
+        "rmse": 795.1781,
+        "wape_pct": 4.5545,
+        "clipped_negatives": 0
+      },
+      {
+        "rank_by_mae": 2,
+        "approach": "Ridge Regression (alpha=100.0)",
+        "configuration_id": "ridge_alpha_100__core_13",
+        "feature_set": "core_13",
+        "mae": 538.2745,
+        "rmse": 813.0531,
+        "wape_pct": 4.7072,
+        "clipped_negatives": 0
+      },
+      {
+        "rank_by_mae": 3,
+        "approach": "Random Forest (Tuned: depth=12, leaf=3)",
+        "configuration_id": "rf_tuned_depth12_leaf3__core_13",
+        "feature_set": "core_13",
+        "mae": 541.0604,
+        "rmse": 821.8073,
+        "wape_pct": 4.7316,
+        "clipped_negatives": 0
+      },
+      {
+        "rank_by_mae": 4,
+        "approach": "Latest-published baseline (T - 2)",
+        "configuration_id": "baseline_latest_published_t_minus_2",
+        "feature_set": "baseline",
+        "mae": 656.4428,
+        "rmse": 914.6576,
+        "wape_pct": 5.7406,
+        "clipped_negatives": 0
+      },
+      {
+        "rank_by_mae": 5,
+        "approach": "Seasonal naive baseline (T - 12)",
+        "configuration_id": "baseline_seasonal_naive_t_minus_12",
+        "feature_set": "baseline",
+        "mae": 744.281,
+        "rmse": 1377.7764,
+        "wape_pct": 6.5087,
+        "clipped_negatives": 0
+      }
+    ]
+  },
+  "final_test_protocol_contract": {
+    "partition": "test",
+    "target_period_start": "2026-01",
+    "target_period_end": "2026-09",
+    "target_months": 9,
+    "expected_eligible_rows": 1088,
+    "expected_evaluable_rows": 1086,
+    "expected_excluded_absent_rows": 2,
+    "expected_excluded_codes": ["RVJ", "RVJ"],
+    "expected_distinct_providers": 121,
+    "complete_core_features_evaluable": 1086,
+    "horizon_months": 2,
+    "decision_date_rule": "target_period - 1 day",
+    "training_cutoff_rule": "evaluation_eligible == True and target_period <= T - 2 and complete core_13 features",
+    "refit_policy": "Instantiate and fit a fresh Pipeline on every monthly test fold; never reuse January 2025 initial-fit models.",
+    "historical_replay_schedule": [
+      {"target_period": "2026-01", "decision_date": "2025-12-31", "latest_published": "2025-11", "excluded_unpublished_t_minus_1": "2025-12", "train_complete_core_rows": 4020, "eval_evaluable_rows": 121, "eval_excluded_codes": ""},
+      {"target_period": "2026-02", "decision_date": "2026-01-31", "latest_published": "2025-12", "excluded_unpublished_t_minus_1": "2026-01", "train_complete_core_rows": 4141, "eval_evaluable_rows": 121, "eval_excluded_codes": ""},
+      {"target_period": "2026-03", "decision_date": "2026-02-28", "latest_published": "2026-01", "excluded_unpublished_t_minus_1": "2026-02", "train_complete_core_rows": 4262, "eval_evaluable_rows": 121, "eval_excluded_codes": ""},
+      {"target_period": "2026-04", "decision_date": "2026-03-31", "latest_published": "2026-02", "excluded_unpublished_t_minus_1": "2026-03", "train_complete_core_rows": 4383, "eval_evaluable_rows": 121, "eval_excluded_codes": ""},
+      {"target_period": "2026-05", "decision_date": "2026-04-30", "latest_published": "2026-03", "excluded_unpublished_t_minus_1": "2026-04", "train_complete_core_rows": 4504, "eval_evaluable_rows": 121, "eval_excluded_codes": ""},
+      {"target_period": "2026-06", "decision_date": "2026-05-31", "latest_published": "2026-04", "excluded_unpublished_t_minus_1": "2026-05", "train_complete_core_rows": 4625, "eval_evaluable_rows": 121, "eval_excluded_codes": ""},
+      {"target_period": "2026-07", "decision_date": "2026-06-30", "latest_published": "2026-05", "excluded_unpublished_t_minus_1": "2026-06", "train_complete_core_rows": 4746, "eval_evaluable_rows": 120, "eval_excluded_codes": "RVJ"},
+      {"target_period": "2026-08", "decision_date": "2026-07-31", "latest_published": "2026-06", "excluded_unpublished_t_minus_1": "2026-07", "train_complete_core_rows": 4867, "eval_evaluable_rows": 120, "eval_excluded_codes": "RVJ"},
+      {"target_period": "2026-09", "decision_date": "2026-08-31", "latest_published": "2026-07", "excluded_unpublished_t_minus_1": "2026-08", "train_complete_core_rows": 4987, "eval_evaluable_rows": 120, "eval_excluded_codes": ""}
+    ],
+    "post_test_tuning_prohibited": true
+  },
+  "proposed_step_10b_deliverables": {
+    "module": "src/models/final_test_evaluation.py",
+    "tests": "tests/test_final_test_evaluation.py",
+    "notebook": "notebooks/12_final_test_evaluation.ipynb",
+    "documentation": "docs/FINAL_TEST_RESULTS.md",
+    "git_ignored_outputs": "outputs/final_test/"
+  }
+}
