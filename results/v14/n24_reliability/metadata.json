@@ -1,0 +1,106 @@
+{
+  "stage": "N24 exploratory reliability investigation",
+  "created_utc": "2026-11-30T02:54:22+00:00",
+  "git_commit_at_run": "4eaa231a6811ad63b45c96e90368a38a472184fd",
+  "code_sha256": {
+    "src/utils/reproducibility.py": "a75516acab06b7bcb452e47367fd2df271d088dd47aee78b59ca8d6e21580fcd",
+    "src/models/v14_population.py": "b64b990864e24b93a82f311043ac7372714b2df52c1526db161718993d19f042",
+    "src/models/calendar_benchmarks.py": "9c2b7601a358c7672b8bb3d47cc3aeb13aac270dfd86aed936a9681e7168b777",
+    "src/models/reliability_investigation.py": "70d2a7afee5e99b29d8ae4d9670426d3d0a9d1a297992c3d6cbacdc1380c52b4",
+    "src/models/decision_population_evaluation.py": "be9dbc7c26b7808d4273e212fb6c2372b91ec9fb9085ae35cf51ebd6432d3cef",
+    "scripts/run_v14.py": "5a6e573dd50708bafcb4853c18c6f360a984cda45dd1023e9523a3c89951c4f4",
+    "knowledge_base/operational_rules.json": "1e0bcab3fd140a9ebd891f609bdf61ec34171ebc214ddb6f84a9f9f01797ea42"
+  },
+  "retrospectively_introduced": true,
+  "introduced_reason": "V1.3 audit findings C1, H1-H3, H6 (30 Nov 2026)",
+  "m06_reproduction": {
+    "mode": "independent_reproduction",
+    "rebuilt_path": ".work/v14_rebuild/data/processed/m06/20261130T023510Z_30171396/ae_provider_calendar_final.csv",
+    "manifest_sha256": "16500cdcd05cb1cd4cac4e8b6b973c5586770696c2cf115f5157b9051a146aef",
+    "rebuilt_sha256": "eeed2395c81feef8740be303ece872dd20e8e70ad2f1752d9c200edcbeed3917",
+    "rebuilt_bytes": 3921984,
+    "manifest_bytes": 3934248,
+    "canonical_content_sha256": "4c7ca0a05a2f7fecaa78057a88fd00f187a28cccd4f3e1974d50e10bec675628",
+    "rows": 12263,
+    "columns": 35,
+    "provider_codes": 223,
+    "windows_equivalent_sha256": "16500cdcd05cb1cd4cac4e8b6b973c5586770696c2cf115f5157b9051a146aef",
+    "status": "content_equivalent_windows_serialisation",
+    "explanation": "Byte difference fully explained by CRLF line terminators and CRLF-checkout hashes in source_sha256; all analytical columns identical."
+  },
+  "population_identity": {
+    "recorded_e01_validation_mae": 656.4428374655647,
+    "reconstructed_e01_validation_mae": 656.4428374655647,
+    "population_identity": "verified_by_exact_e01_mae_and_counts"
+  },
+  "archived_ml_evidence": {
+    "status": "blocked_missing_evidence",
+    "required_files": {
+      "N17 validation predictions": "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/predictions.csv",
+      "N17 metadata": "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/hybrid_metadata.json",
+      "N18 retrospective predictions": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/predictions.csv",
+      "N18 cohort": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/cohort.csv",
+      "N18 metadata": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/retrospective_metadata.json",
+      "N19 prediction intervals": "outputs/models/reliability/20261129T224835Z_d6e32cfb/prediction_intervals.csv",
+      "N19 metadata": "outputs/models/reliability/20261129T224835Z_d6e32cfb/reliability_metadata.json",
+      "N14 frozen candidates": "outputs/unsupervised/evaluation/20261129T174106Z_3877866b/frozen_candidates.json",
+      "N15 selected model": "outputs/unsupervised/selection/20261129T211836Z_aef3e848/selected_model.json"
+    },
+    "missing_files": [
+      "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/predictions.csv",
+      "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/hybrid_metadata.json",
+      "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/predictions.csv",
+      "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/cohort.csv",
+      "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/retrospective_metadata.json",
+      "outputs/models/reliability/20261129T224835Z_d6e32cfb/prediction_intervals.csv",
+      "outputs/models/reliability/20261129T224835Z_d6e32cfb/reliability_metadata.json",
+      "outputs/unsupervised/evaluation/20261129T174106Z_3877866b/frozen_candidates.json",
+      "outputs/unsupervised/selection/20261129T211836Z_aef3e848/selected_model.json"
+    ],
+    "action": "Restore outputs/ with scripts/fetch_evidence.py (hash-verified), then rerun."
+  },
+  "calibration_window": [
+    "2025-01-01",
+    "2025-11-01"
+  ],
+  "development_protocol": {
+    "calibration": [
+      "2025-01-01",
+      "2025-06-01"
+    ],
+    "evaluation": [
+      "2025-07-01",
+      "2025-11-01"
+    ],
+    "criterion": "min over methods of max_{size fifth, level} |coverage - nominal| on Jul-Nov 2025; tie-break: mean relative width at 80%"
+  },
+  "no_2026_based_selection": true,
+  "envelope_analysis": {
+    "status": "blocked_missing_evidence",
+    "required_files": {
+      "N17 validation predictions": "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/predictions.csv",
+      "N17 metadata": "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/hybrid_metadata.json",
+      "N18 retrospective predictions": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/predictions.csv",
+      "N18 cohort": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/cohort.csv",
+      "N18 metadata": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/retrospective_metadata.json",
+      "N19 prediction intervals": "outputs/models/reliability/20261129T224835Z_d6e32cfb/prediction_intervals.csv",
+      "N19 metadata": "outputs/models/reliability/20261129T224835Z_d6e32cfb/reliability_metadata.json",
+      "N14 frozen candidates": "outputs/unsupervised/evaluation/20261129T174106Z_3877866b/frozen_candidates.json",
+      "N15 selected model": "outputs/unsupervised/selection/20261129T211836Z_aef3e848/selected_model.json"
+    },
+    "analyses_blocked": [
+      "outside-envelope vs provider size association",
+      "MAE/WAPE/coverage inside vs outside envelope within size fifths",
+      "E02/E03/E05 interval methods"
+    ]
+  },
+  "size_definition": "type1_origin_roll_mean_12 at forecast origin; fifths fixed from the Jan-Nov 2025 calibration pool",
+  "sha256": {
+    "coverage_by_month.csv": "6d4836f02de7c92ce052dc306d52a27d6063e49569b14457988fb0703a0a0f49",
+    "coverage_by_size_fifth.csv": "29f184e2a90fc0728fad039f4990af55506659512e9f953836feed51eda6a281",
+    "coverage_overall.csv": "3db3ecc0e774a1b56054f7e622d081c059f9112a7df2922a616d686fac564407",
+    "development_coverage_by_size_fifth_2025.csv": "2ea4ba141a9b12ce5aa15539bd667a550227cfd05448c0f98a94064e21aeec1c",
+    "development_selection_2025.csv": "439eab7c700622c6734bc7293329d5a8788217dc02f789ed8cce299d10cd327a",
+    "size_fifth_edges.csv": "a00f54c07673814578be40df0a895123caa51a058c9ef0a063c24344fee827ab"
+  }
+}

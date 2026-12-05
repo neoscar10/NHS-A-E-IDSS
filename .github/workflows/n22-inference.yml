@@ -1,0 +1,38 @@
+name: N22 inference engine checks
+on:
+  push:
+    branches: [feature/unsupervised-learning]
+    paths:
+      - 'knowledge_base/**'
+      - 'src/models/knowledge_base.py'
+      - 'src/models/inference_engine.py'
+      - 'src/models/scenario_engine.py'
+      - 'tests/test_inference_engine.py'
+      - 'notebooks/22_inference_engine.ipynb'
+      - 'requirements-n22.txt'
+      - '.github/workflows/n22-inference.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-n22.txt
+      - run: python -m pytest -q tests/test_knowledge_base.py tests/test_inference_engine.py -rs
+      - name: Validate and execute notebook code cells
+        run: |
+          python - <<'PY'
+          import nbformat
+          nb=nbformat.read('notebooks/22_inference_engine.ipynb',as_version=4)
+          nbformat.validate(nb)
+          ns={'__name__':'__main__'}
+          for cell in nb.cells:
+              if cell.cell_type=='code':
+                  exec(compile(cell.source,'<notebook>','exec'),ns)
+          PY

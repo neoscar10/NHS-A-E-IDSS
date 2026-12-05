@@ -1,0 +1,19 @@
+# Human evaluation protocol - proposed, not conducted
+
+## Research question
+Does the recommendation layer improve the clarity, traceability and usefulness of monthly Type 1 A&E planning review compared with forecast and uncertainty information alone? This is a usability and perceived usefulness study, not a clinical effectiveness or staffing study.
+
+## Participants and ethics
+Seek approval through the applicable university research and data-governance process before recruiting. Proposed purposive sample: 5–8 operational planning/analytics professionals if available, with student usability testers reported separately. No claim of recruitment, consent or expert endorsement. Participation voluntary; use pseudonymous participant IDs and no patient data, names, staff rosters, identifiable operational notes or real resource allocations. Provide an information sheet, consent and withdrawal process and approved retention/storage arrangements before collection.
+
+## Design
+Within-participant comparison: A = forecast, intervals and operational context; B = same information plus N22 actions, reasons, limitations and review options. Counterbalance order (AB/BA) and matched synthetic scenarios to reduce practice/order effects. Freeze interface, rule version and tasks before evaluation. Use 4–6 short cases drawn from the synthetic oracle (routine, outside envelope, capacity assumption below bound, conflicting demand direction, missing reference, invalid evidence). Keep researcher-authored expected actions hidden during independent ratings. Provide standard instructions that capacity is hypothetical and no clinical decisions are required. Record condition, task, time, completion, selected review action, interpretation and errors. Avoid recruiting solely from the development team; record role category and prior familiarity.
+
+## Instruments
+For each condition/case, rate relevance, clarity, traceability, usefulness and appropriate confidence on 1–5 anchored scales (1 strongly disagree, 5 strongly agree), with not-applicable separate from missing. Ask whether the reviewer would accept, modify, reject or defer the proposed action (B only), why and what extra facts are needed. Check comprehension: distinguish nominal interval from guarantee; hypothetical capacity from measured capacity; review priority from NHS escalation; unknown history from stability; human authority from automatic action. A reviewer can disagree with the specified rule. Record disagreement rather than relabel it as error. Task completion and interpretation checks have predefined criteria; subjective ratings are not correctness labels.
+
+## Analysis plan
+Report recruited/completed counts and missing ratings by role and condition, medians and IQRs, paired within-person differences on common tasks, descriptive completion/time and misunderstanding counts and thematic categories of feedback. Treat repeat observations within a participant as dependent; no inflated sample size or causal claim from a small convenience sample. Expert agreement with recommendations: accepted/modified/rejected/deferred counts and reasons per scenario, with denominators. Do not impute missing ratings. Report students separately. Any recommendation change after review becomes a new knowledge-base version requiring separate evaluation. Proposed targets: no critical interpretation errors in tested scenarios and majority ratings at least 4/5; these are provisional usability goals, not NHS-approved standards. Do not claim these targets have been met.
+
+## Data collection
+Use evaluation/human_review_template.csv; one row per participant, task and condition, plus optional non-identifying comments. Store completed data only in an authorised location, not a public GitHub repository. The distributed template is header-only; no scores or participant records exist.

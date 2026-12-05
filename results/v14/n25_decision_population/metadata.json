@@ -1,0 +1,298 @@
+{
+  "stage": "N25 population-level decision evaluation",
+  "created_utc": "2026-11-30T02:54:22+00:00",
+  "git_commit_at_run": "4eaa231a6811ad63b45c96e90368a38a472184fd",
+  "code_sha256": {
+    "src/utils/reproducibility.py": "a75516acab06b7bcb452e47367fd2df271d088dd47aee78b59ca8d6e21580fcd",
+    "src/models/v14_population.py": "b64b990864e24b93a82f311043ac7372714b2df52c1526db161718993d19f042",
+    "src/models/calendar_benchmarks.py": "9c2b7601a358c7672b8bb3d47cc3aeb13aac270dfd86aed936a9681e7168b777",
+    "src/models/reliability_investigation.py": "70d2a7afee5e99b29d8ae4d9670426d3d0a9d1a297992c3d6cbacdc1380c52b4",
+    "src/models/decision_population_evaluation.py": "be9dbc7c26b7808d4273e212fb6c2372b91ec9fb9085ae35cf51ebd6432d3cef",
+    "scripts/run_v14.py": "5a6e573dd50708bafcb4853c18c6f360a984cda45dd1023e9523a3c89951c4f4",
+    "knowledge_base/operational_rules.json": "1e0bcab3fd140a9ebd891f609bdf61ec34171ebc214ddb6f84a9f9f01797ea42"
+  },
+  "retrospectively_introduced": true,
+  "introduced_reason": "V1.3 audit findings C1, H1-H3, H6 (30 Nov 2026)",
+  "m06_reproduction": {
+    "mode": "independent_reproduction",
+    "rebuilt_path": ".work/v14_rebuild/data/processed/m06/20261130T023510Z_30171396/ae_provider_calendar_final.csv",
+    "manifest_sha256": "16500cdcd05cb1cd4cac4e8b6b973c5586770696c2cf115f5157b9051a146aef",
+    "rebuilt_sha256": "eeed2395c81feef8740be303ece872dd20e8e70ad2f1752d9c200edcbeed3917",
+    "rebuilt_bytes": 3921984,
+    "manifest_bytes": 3934248,
+    "canonical_content_sha256": "4c7ca0a05a2f7fecaa78057a88fd00f187a28cccd4f3e1974d50e10bec675628",
+    "rows": 12263,
+    "columns": 35,
+    "provider_codes": 223,
+    "windows_equivalent_sha256": "16500cdcd05cb1cd4cac4e8b6b973c5586770696c2cf115f5157b9051a146aef",
+    "status": "content_equivalent_windows_serialisation",
+    "explanation": "Byte difference fully explained by CRLF line terminators and CRLF-checkout hashes in source_sha256; all analytical columns identical."
+  },
+  "population_identity": {
+    "recorded_e01_validation_mae": 656.4428374655647,
+    "reconstructed_e01_validation_mae": 656.4428374655647,
+    "population_identity": "verified_by_exact_e01_mae_and_counts"
+  },
+  "archived_ml_evidence": {
+    "status": "blocked_missing_evidence",
+    "required_files": {
+      "N17 validation predictions": "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/predictions.csv",
+      "N17 metadata": "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/hybrid_metadata.json",
+      "N18 retrospective predictions": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/predictions.csv",
+      "N18 cohort": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/cohort.csv",
+      "N18 metadata": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/retrospective_metadata.json",
+      "N19 prediction intervals": "outputs/models/reliability/20261129T224835Z_d6e32cfb/prediction_intervals.csv",
+      "N19 metadata": "outputs/models/reliability/20261129T224835Z_d6e32cfb/reliability_metadata.json",
+      "N14 frozen candidates": "outputs/unsupervised/evaluation/20261129T174106Z_3877866b/frozen_candidates.json",
+      "N15 selected model": "outputs/unsupervised/selection/20261129T211836Z_aef3e848/selected_model.json"
+    },
+    "missing_files": [
+      "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/predictions.csv",
+      "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/hybrid_metadata.json",
+      "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/predictions.csv",
+      "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/cohort.csv",
+      "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/retrospective_metadata.json",
+      "outputs/models/reliability/20261129T224835Z_d6e32cfb/prediction_intervals.csv",
+      "outputs/models/reliability/20261129T224835Z_d6e32cfb/reliability_metadata.json",
+      "outputs/unsupervised/evaluation/20261129T174106Z_3877866b/frozen_candidates.json",
+      "outputs/unsupervised/selection/20261129T211836Z_aef3e848/selected_model.json"
+    ],
+    "action": "Restore outputs/ with scripts/fetch_evidence.py (hash-verified), then rerun."
+  },
+  "rule_semantics_modified": false,
+  "knowledge_sha256": {
+    "operational_rules.json": "1e0bcab3fd140a9ebd891f609bdf61ec34171ebc214ddb6f84a9f9f01797ea42",
+    "fact_dictionary.json": "827c6b2871f62b6ab049e600505dc26c189cd473dcba629dd68c12875a407efe",
+    "evidence_registry.json": "2206fc601abaf03518da01ca9fb723ee437202298b02c512d9f6ca11fdf8c36b",
+    "conflict_policy.json": "12b53a3fe72f5455557b47e54f8683c40cb4f45691187c8ac558cd90289a80b5",
+    "rule_schema.json": "e5e8a13555d7fd32920c1a28a6910483ab49f51f16693525a99faeb004eb9068"
+  },
+  "population": "1,086 scored 2026 retrospective provider-months x experiments x settings",
+  "experiments": [
+    "E01",
+    "E01b",
+    "E01c",
+    "E01c_relative_intervals"
+  ],
+  "interval_method_used_by_rules": "fixed_absolute (current N19 semantics); E01c_relative_intervals is exploratory",
+  "decision_time_inputs": [
+    "point forecast",
+    "80%/95% bounds",
+    "reference = same month last year (T-12), published before decision"
+  ],
+  "hypothetical_capacity": "capacity = T-12 actual x (1 + g); synthetic planning scenario, not NHS capacity data",
+  "outcome_separation": "observed 2026 actuals joined only after inference",
+  "settings": [
+    {
+      "scenario": "primary",
+      "level": 0.8,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "primary",
+      "level": 0.95,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "width_5",
+      "level": 0.8,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 5.0
+    },
+    {
+      "scenario": "width_15",
+      "level": 0.8,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 15.0
+    },
+    {
+      "scenario": "width_20",
+      "level": 0.8,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 20.0
+    },
+    {
+      "scenario": "width_25",
+      "level": 0.8,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 25.0
+    },
+    {
+      "scenario": "width_30",
+      "level": 0.8,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 30.0
+    },
+    {
+      "scenario": "demand_0",
+      "level": 0.8,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 0.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "demand_10",
+      "level": 0.8,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 10.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "demand_15",
+      "level": 0.8,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 15.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "capacity_-0.05",
+      "level": 0.8,
+      "capacity_growth": -0.05,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "capacity_+0.00",
+      "level": 0.8,
+      "capacity_growth": 0.0,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "capacity_+0.05",
+      "level": 0.8,
+      "capacity_growth": 0.05,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "capacity_+0.10",
+      "level": 0.8,
+      "capacity_growth": 0.1,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "width_5",
+      "level": 0.95,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 5.0
+    },
+    {
+      "scenario": "width_15",
+      "level": 0.95,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 15.0
+    },
+    {
+      "scenario": "width_20",
+      "level": 0.95,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 20.0
+    },
+    {
+      "scenario": "width_25",
+      "level": 0.95,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 25.0
+    },
+    {
+      "scenario": "width_30",
+      "level": 0.95,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 30.0
+    },
+    {
+      "scenario": "demand_0",
+      "level": 0.95,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 0.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "demand_10",
+      "level": 0.95,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 10.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "demand_15",
+      "level": 0.95,
+      "capacity_growth": 0.02,
+      "demand_tolerance_pct": 15.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "capacity_-0.05",
+      "level": 0.95,
+      "capacity_growth": -0.05,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "capacity_+0.00",
+      "level": 0.95,
+      "capacity_growth": 0.0,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "capacity_+0.05",
+      "level": 0.95,
+      "capacity_growth": 0.05,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 10.0
+    },
+    {
+      "scenario": "capacity_+0.10",
+      "level": 0.95,
+      "capacity_growth": 0.1,
+      "demand_tolerance_pct": 5.0,
+      "width_tolerance_pct": 10.0
+    }
+  ],
+  "primary": {
+    "capacity_growth": 0.02,
+    "demand_tolerance_pct": 5.0,
+    "width_tolerance_pct": 10.0
+  },
+  "operational_profile_facts": "unknown (archived N14/N15 clustering outputs absent): R04, R07, R08 evaluate to unknown; R15 cannot fire",
+  "e02_population_evaluation": {
+    "status": "blocked_missing_evidence",
+    "required_files": {
+      "N17 validation predictions": "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/predictions.csv",
+      "N17 metadata": "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/hybrid_metadata.json",
+      "N18 retrospective predictions": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/predictions.csv",
+      "N18 cohort": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/cohort.csv",
+      "N18 metadata": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/retrospective_metadata.json",
+      "N19 prediction intervals": "outputs/models/reliability/20261129T224835Z_d6e32cfb/prediction_intervals.csv",
+      "N19 metadata": "outputs/models/reliability/20261129T224835Z_d6e32cfb/reliability_metadata.json",
+      "N14 frozen candidates": "outputs/unsupervised/evaluation/20261129T174106Z_3877866b/frozen_candidates.json",
+      "N15 selected model": "outputs/unsupervised/selection/20261129T211836Z_aef3e848/selected_model.json"
+    }
+  },
+  "sha256": {
+    "action_consolidation.csv": "b067059427cb906db657395d6901ca04ecd84ded361566a35afef3f7c9fb4471",
+    "capacity_rule_outcomes_hypothetical.csv": "fcdcca8829e23057fdfeae2e5150688ff65e9182be1c51974ed8afd4db110788",
+    "r05_usefulness_by_tolerance.csv": "55c5b4850759ef37b45635a8b14abcbf52218d2a2191676930e9b7c3abb33a14",
+    "r14_false_reassurance_by_size_hypothetical.csv": "12224188da34c9362f2a99e57b13db44aef183ed4d5e6df67505d20949281a5c",
+    "rule_activation.csv": "c3de7a0e103e74c8820a0a0b17d68fe0a245f57a531a0f4cbc181a93b2432564",
+    "rule_activation_by_size_fifth.csv": "202507c26ab2f915c0b7dd58d32354309e4ab13d6c399d94540435aff285f4b9",
+    "rule_co_activation.csv": "c5f645be47df3d7327f3d07729b612af4b6a8a40e6919ae01d4883377e761ed9"
+  }
+}

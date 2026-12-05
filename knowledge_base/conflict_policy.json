@@ -1,0 +1,95 @@
+{
+  "version": "1.0.0",
+  "priority_order": [
+    "P0",
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "priority_labels": {
+    "P0": "Evidence blocked",
+    "P1": "Additional review",
+    "P2": "Planning consideration",
+    "P3": "Routine monitoring"
+  },
+  "tie_break": "ascending_rule_id",
+  "truth_logic": "strong Kleene: all(false,unknown)=false; any(true,unknown)=true; otherwise unknown propagates; only true fires; missing/null is unknown",
+  "global_guards": [
+    "R01",
+    "R02"
+  ],
+  "scoped_blocks": {
+    "R03": [
+      "demand_direction"
+    ],
+    "R06": [
+      "width",
+      "capacity"
+    ]
+  },
+  "capacity_exclusive": [
+    "R11",
+    "R12",
+    "R13",
+    "R14"
+  ],
+  "direction_exclusive": [
+    "R09",
+    "R10"
+  ],
+  "fallback": "R15 only after R01-R14 and only if review_facts_complete and no_other_recommendations are true; optional unrequested scenarios are not required; requested invalid or incomplete scenarios prevent fallback.",
+  "consolidation": "Group identical action.id; retain every rule ID, condition trace, evidence, rationale and limitation; select highest priority; ties by rule ID. No loss of different action IDs.",
+  "context": "All recommendations advisory, human decision required. Later research findings are labelled retrospective context, never historical-origin facts. Do not use target outcomes in inference.",
+  "conflicts": [
+    {
+      "id": "CF01",
+      "situation": "Global evidence/timing failure",
+      "resolution": "Apply R01/R02 first; suppress all non-global rules; preserve both blockers and trace."
+    },
+    {
+      "id": "CF02",
+      "situation": "Missing reference and valid capacity",
+      "resolution": "R03 blocks demand direction only; allow valid capacity reasoning."
+    },
+    {
+      "id": "CF03",
+      "situation": "Invalid interval and valid point forecast",
+      "resolution": "R06 blocks width and capacity, not otherwise valid direction or profile reasoning."
+    },
+    {
+      "id": "CF04",
+      "situation": "Decreasing demand and capacity review",
+      "resolution": "Keep both; no automatic resource reduction; P1 before P2."
+    },
+    {
+      "id": "CF05",
+      "situation": "Stable profile outside envelope",
+      "resolution": "Keep R04; stable label does not override review."
+    },
+    {
+      "id": "CF06",
+      "situation": "Higher variability and scenario alignment",
+      "resolution": "Keep R07 and R14, with P2 before P3; R14 is not fallback."
+    },
+    {
+      "id": "CF07",
+      "situation": "Repeated action",
+      "resolution": "Consolidate by action ID, preserve all triggering rules."
+    },
+    {
+      "id": "CF08",
+      "situation": "Active action and fallback",
+      "resolution": "Suppress R15 if any other action remains or any required fact unknown."
+    },
+    {
+      "id": "CF09",
+      "situation": "Unknown preceding profile",
+      "resolution": "No R08 based on gaps; no claim of confirmed persistence; prevent fallback when required facts unknown."
+    },
+    {
+      "id": "CF10",
+      "situation": "Disagreeing model forecasts",
+      "resolution": "Show comparisons without automatic reselection; evaluate chosen configuration only."
+    }
+  ]
+}

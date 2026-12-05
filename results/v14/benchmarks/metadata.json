@@ -1,0 +1,83 @@
+{
+  "stage": "V1.4 calendar benchmarks",
+  "created_utc": "2026-11-30T02:54:22+00:00",
+  "git_commit_at_run": "4eaa231a6811ad63b45c96e90368a38a472184fd",
+  "code_sha256": {
+    "src/utils/reproducibility.py": "a75516acab06b7bcb452e47367fd2df271d088dd47aee78b59ca8d6e21580fcd",
+    "src/models/v14_population.py": "b64b990864e24b93a82f311043ac7372714b2df52c1526db161718993d19f042",
+    "src/models/calendar_benchmarks.py": "9c2b7601a358c7672b8bb3d47cc3aeb13aac270dfd86aed936a9681e7168b777",
+    "src/models/reliability_investigation.py": "70d2a7afee5e99b29d8ae4d9670426d3d0a9d1a297992c3d6cbacdc1380c52b4",
+    "src/models/decision_population_evaluation.py": "be9dbc7c26b7808d4273e212fb6c2372b91ec9fb9085ae35cf51ebd6432d3cef",
+    "scripts/run_v14.py": "5a6e573dd50708bafcb4853c18c6f360a984cda45dd1023e9523a3c89951c4f4",
+    "knowledge_base/operational_rules.json": "1e0bcab3fd140a9ebd891f609bdf61ec34171ebc214ddb6f84a9f9f01797ea42"
+  },
+  "retrospectively_introduced": true,
+  "introduced_reason": "V1.3 audit findings C1, H1-H3, H6 (30 Nov 2026)",
+  "m06_reproduction": {
+    "mode": "independent_reproduction",
+    "rebuilt_path": ".work/v14_rebuild/data/processed/m06/20261130T023510Z_30171396/ae_provider_calendar_final.csv",
+    "manifest_sha256": "16500cdcd05cb1cd4cac4e8b6b973c5586770696c2cf115f5157b9051a146aef",
+    "rebuilt_sha256": "eeed2395c81feef8740be303ece872dd20e8e70ad2f1752d9c200edcbeed3917",
+    "rebuilt_bytes": 3921984,
+    "manifest_bytes": 3934248,
+    "canonical_content_sha256": "4c7ca0a05a2f7fecaa78057a88fd00f187a28cccd4f3e1974d50e10bec675628",
+    "rows": 12263,
+    "columns": 35,
+    "provider_codes": 223,
+    "windows_equivalent_sha256": "16500cdcd05cb1cd4cac4e8b6b973c5586770696c2cf115f5157b9051a146aef",
+    "status": "content_equivalent_windows_serialisation",
+    "explanation": "Byte difference fully explained by CRLF line terminators and CRLF-checkout hashes in source_sha256; all analytical columns identical."
+  },
+  "population_identity": {
+    "recorded_e01_validation_mae": 656.4428374655647,
+    "reconstructed_e01_validation_mae": 656.4428374655647,
+    "population_identity": "verified_by_exact_e01_mae_and_counts"
+  },
+  "archived_ml_evidence": {
+    "status": "blocked_missing_evidence",
+    "required_files": {
+      "N17 validation predictions": "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/predictions.csv",
+      "N17 metadata": "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/hybrid_metadata.json",
+      "N18 retrospective predictions": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/predictions.csv",
+      "N18 cohort": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/cohort.csv",
+      "N18 metadata": "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/retrospective_metadata.json",
+      "N19 prediction intervals": "outputs/models/reliability/20261129T224835Z_d6e32cfb/prediction_intervals.csv",
+      "N19 metadata": "outputs/models/reliability/20261129T224835Z_d6e32cfb/reliability_metadata.json",
+      "N14 frozen candidates": "outputs/unsupervised/evaluation/20261129T174106Z_3877866b/frozen_candidates.json",
+      "N15 selected model": "outputs/unsupervised/selection/20261129T211836Z_aef3e848/selected_model.json"
+    },
+    "missing_files": [
+      "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/predictions.csv",
+      "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/hybrid_metadata.json",
+      "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/predictions.csv",
+      "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/cohort.csv",
+      "outputs/models/retrospective_test/20261129T222530Z_8b61e0b1/retrospective_metadata.json",
+      "outputs/models/reliability/20261129T224835Z_d6e32cfb/prediction_intervals.csv",
+      "outputs/models/reliability/20261129T224835Z_d6e32cfb/reliability_metadata.json",
+      "outputs/unsupervised/evaluation/20261129T174106Z_3877866b/frozen_candidates.json",
+      "outputs/unsupervised/selection/20261129T211836Z_aef3e848/selected_model.json"
+    ],
+    "action": "Restore outputs/ with scripts/fetch_evidence.py (hash-verified), then rerun."
+  },
+  "benchmarks": {
+    "E01": "Latest published attendance (original benchmark)",
+    "E01b": "Calendar-adjusted latest published attendance (retrospectively introduced)",
+    "E01c": "Calendar-adjusted three-month average daily attendance (retrospectively introduced)"
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20261130,
+    "block": "provider",
+    "interval": "percentile 95%"
+  },
+  "ml_comparison": "BLOCKED for 2026 and for paired 2025 comparisons: archived N17/N18 predictions absent; 2025 ML point MAEs reported from committed docs/N18_FROZEN_SPEC.json only",
+  "sha256": {
+    "metrics.csv": "ab3638039aa2c340bbf26759786d0d9127da3ee82750a1db4e163c3419177a5c",
+    "metrics_sensitivity_cohort.csv": "2eddda085c6dac615fca5e72c0eda3ed02e46b8ea30c06d40b40f5de94b83380",
+    "monthly_metrics.csv": "f9d4c1d5c30806211373e74d3b81b871fe314c6f38aa43c730271513e0a7470e",
+    "paired_provider_bootstrap.csv": "968e1bee53751a901553cda234a58798f0b9f1ba4760555955e05b9a43718ded",
+    "predictions.csv": "8fd9636721f2453a0932701fd7707d685c6664ab638b0ff22ac59c9b24406acb",
+    "recorded_validation_mae.csv": "580ae08413e8a1058b9b01c7d3a468e5546a4b9720a916c72a7b26d6e3eee732",
+    "size_fifth_metrics.csv": "0cce1721b04796342423109efd8580ffce8f66b0b29f94c4c2d2baffc99db8f6"
+  }
+}

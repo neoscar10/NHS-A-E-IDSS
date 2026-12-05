@@ -1,0 +1,26 @@
+window,candidate_id,family,roles,rows,providers,mae,rmse,wape_pct,bias
+primary,E01,statistical benchmark,statistical benchmark (parameter-free reference),1452,121,656.4428374655647,914.6575865801941,5.740574837424509,-27.696280991735538
+primary,E01c,statistical benchmark,statistical benchmark (parameter-free reference),1452,121,511.723110045434,768.966524720979,4.475004740088324,-58.12224999259459
+primary,hist_gradient_boosting_019,hist_gradient_boosting,pre-declared one-SE selection (pre-declared),1452,121,551.8818658750232,836.7988318246678,4.826191972334891,80.32184039516397
+primary,hist_gradient_boosting_050,hist_gradient_boosting,lowest stage A MAE (post-hoc: strategy developed after examining stage A),1452,121,540.0020422743848,824.0102862802416,4.722303236648222,93.32040663954821
+primary,hist_gradient_boosting_052,hist_gradient_boosting,paired-difference selection (post-hoc: strategy developed after examining stage A),1452,121,533.9788357363667,815.0410769927736,4.6696304585793,87.79788946783887
+primary,hist_gradient_boosting_control,hist_gradient_boosting,fixed control (original fixed configuration),1452,121,538.0591684166608,814.5356140960633,4.70531285737468,119.124483918109
+primary,random_forest_014,random_forest,pre-declared one-SE selection (pre-declared),1452,121,548.7731833228535,838.4090066203636,4.799006627598057,60.72531980264192
+primary,random_forest_019,random_forest,lowest stage A MAE (post-hoc: strategy developed after examining stage A),1452,121,535.968807814294,815.5419584949574,4.68703271051312,80.49895704444381
+primary,random_forest_control,random_forest,fixed control (original fixed configuration); paired-difference selection (post-hoc: strategy developed after examining stage A),1452,121,543.3783034940408,823.1722850826063,4.751828549586298,75.84516844718371
+primary,ridge_016,ridge,lowest stage A MAE (post-hoc: strategy developed after examining stage A),1452,121,594.1931918562954,869.9734110707449,5.1962033722671785,150.64249281841884
+primary,ridge_034,ridge,pre-declared one-SE selection (pre-declared); paired-difference selection (post-hoc: strategy developed after examining stage A),1452,121,568.1809283709916,864.2289474453337,4.968726832489983,80.17026650228104
+primary,ridge_control,ridge,fixed control (original fixed configuration),1452,121,571.9630040491855,839.0445821120752,5.001800981878677,128.47357936879575
+secondary,E01,statistical benchmark,statistical benchmark (parameter-free reference),1331,121,643.5356874530428,887.6508263284571,5.606711459038021,-76.62809917355372
+secondary,E01c,statistical benchmark,statistical benchmark (parameter-free reference),1331,121,475.40048435376343,705.3239969791691,4.141857856877534,-123.66995265908892
+secondary,hist_gradient_boosting_038,hist_gradient_boosting,pre-declared one-SE selection (pre-declared),1331,121,502.1863258206794,767.6156104542932,4.375225620655968,38.553454357236255
+secondary,hist_gradient_boosting_052,hist_gradient_boosting,paired-difference selection (post-hoc: strategy developed after examining stage A); lowest stage A MAE (post-hoc: strategy developed after examining stage A),1331,121,496.86995151053173,759.5350845200671,4.328907479570101,31.459323895400722
+secondary,hist_gradient_boosting_control,hist_gradient_boosting,fixed control (original fixed configuration),1331,121,499.16583050466113,754.2205795598298,4.34890999274213,63.58530002197005
+secondary,random_forest_010,random_forest,lowest stage A MAE (post-hoc: strategy developed after examining stage A),1331,121,515.6034147647102,776.5077832406078,4.49212006457897,28.73325302014151
+secondary,random_forest_014,random_forest,pre-declared one-SE selection (pre-declared),1331,121,524.8510501408255,796.94004822393,4.572688748248209,16.682761334009975
+secondary,random_forest_028,random_forest,paired-difference selection (post-hoc: strategy developed after examining stage A),1331,121,513.199371115498,776.6029583098665,4.471175182517477,19.348511394085435
+secondary,random_forest_control,random_forest,fixed control (original fixed configuration),1331,121,515.9385230960653,776.6872261768203,4.495039647374547,29.43085507487147
+secondary,ridge_016,ridge,lowest stage A MAE (post-hoc: strategy developed after examining stage A),1331,121,533.1348200240033,788.7177676715118,4.644859893428772,70.48757089753389
+secondary,ridge_033,ridge,pre-declared one-SE selection (pre-declared),1331,121,532.8838851779245,806.5089085646654,4.6426736599309075,41.05761168948838
+secondary,ridge_034,ridge,paired-difference selection (post-hoc: strategy developed after examining stage A),1331,121,544.8560987017943,824.3327484480269,4.746979836049895,38.19463657622009
+secondary,ridge_control,ridge,fixed control (original fixed configuration),1331,121,522.9722018567326,770.618623782081,4.556319554729339,60.858001910263646

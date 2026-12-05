@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-11-30T02:36:18+00:00",
+  "python": "3.13.18",
+  "implementation": "CPython",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "os_line_separator": "'\\n'",
+  "packages": {
+    "numpy": "2.5.3",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "shap": "0.54.1",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.7.0",
+    "pyarrow": "24.0.0",
+    "matplotlib": "3.11.2",
+    "altair": "6.3.0",
+    "streamlit": "1.67.0",
+    "pytest": "9.1.1",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0"
+  },
+  "label": "v14-audit-linux-py313",
+  "note": "Environment used for the V1.4 corrective phase (Linux container). NOT the original research environment."
+}

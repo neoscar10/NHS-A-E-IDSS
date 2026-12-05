@@ -1,0 +1,283 @@
+{
+  "version": "1.0.0",
+  "unknown_policy": "null means unknown; derived readiness flags must be explicitly computed; never trust editable verification flags",
+  "facts": {
+    "provider_code": {
+      "type": "string",
+      "source": "N20",
+      "description": "Provider identifier; not a numeric predictor.",
+      "nullable": false
+    },
+    "target_period": {
+      "type": "date",
+      "source": "N20",
+      "description": "Target calendar month.",
+      "nullable": false
+    },
+    "origin_period": {
+      "type": "date",
+      "source": "N20",
+      "description": "Latest published reporting month, T-2.",
+      "nullable": false
+    },
+    "decision_date": {
+      "type": "date",
+      "source": "N20",
+      "description": "Last day before target month.",
+      "nullable": false
+    },
+    "evidence_verified": {
+      "type": "boolean",
+      "source": "verified adapter",
+      "description": "True only after required evidence passes integrity checks; fail closed.",
+      "nullable": false
+    },
+    "forecast_available": {
+      "type": "boolean",
+      "source": "verified adapter",
+      "description": "True only for available finite non-negative prediction.",
+      "nullable": false
+    },
+    "temporal_valid": {
+      "type": "boolean",
+      "source": "verified adapter",
+      "description": "True only for valid origin/target/decision dates and permitted label cutoff; unknown fails closed.",
+      "nullable": false
+    },
+    "prediction": {
+      "type": "number",
+      "source": "N20",
+      "description": "Predicted monthly Type 1 attendance count.",
+      "nullable": true,
+      "minimum": 0,
+      "unit": "attendances"
+    },
+    "selected_level": {
+      "type": "number",
+      "source": "human assumption",
+      "description": "Nominal interval level.",
+      "nullable": false,
+      "enum": [
+        0.8,
+        0.95
+      ]
+    },
+    "interval_valid": {
+      "type": "boolean",
+      "source": "verified adapter",
+      "description": "Selected bounds are finite, nonnegative, ordered L <= prediction <= U; invalid or unavailable is false.",
+      "nullable": false
+    },
+    "lower": {
+      "type": "number",
+      "source": "N19/N20",
+      "description": "Selected lower prediction bound.",
+      "nullable": true,
+      "minimum": 0,
+      "unit": "attendances"
+    },
+    "upper": {
+      "type": "number",
+      "source": "N19/N20",
+      "description": "Selected upper prediction bound.",
+      "nullable": true,
+      "minimum": 0,
+      "unit": "attendances"
+    },
+    "relative_width_pct": {
+      "type": "number",
+      "source": "derived",
+      "description": "100*(U-L)/prediction if valid and prediction positive; otherwise unknown.",
+      "nullable": true,
+      "minimum": 0,
+      "unit": "percent"
+    },
+    "width_review_requested": {
+      "type": "boolean",
+      "source": "human assumption",
+      "description": "Whether interval width tolerance comparison is requested.",
+      "nullable": false
+    },
+    "width_tolerance_pct": {
+      "type": "number",
+      "source": "human assumption",
+      "description": "Explicit locally supplied relative interval width tolerance, not NHS standard.",
+      "nullable": true,
+      "minimum": 0,
+      "unit": "percent"
+    },
+    "width_context_valid": {
+      "type": "boolean",
+      "source": "verified adapter",
+      "description": "Requested width comparison has valid interval, positive point forecast and finite nonnegative explicit tolerance.",
+      "nullable": false
+    },
+    "cluster_id": {
+      "type": "integer",
+      "source": "N15/N20",
+      "description": "Frozen cluster ID, 0 stable and 1 higher variability.",
+      "nullable": true,
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "centroid_distance": {
+      "type": "number",
+      "source": "N15/N20",
+      "description": "Distance in frozen scaled feature space.",
+      "nullable": true,
+      "minimum": 0
+    },
+    "development_distance_p95": {
+      "type": "number",
+      "source": "N15/N20",
+      "description": "Frozen cluster development distance 95th percentile.",
+      "nullable": true,
+      "minimum": 0
+    },
+    "outside_development_envelope": {
+      "type": "boolean",
+      "source": "verified adapter",
+      "description": "Derived from strict distance > frozen P95; unknown when unavailable.",
+      "nullable": true
+    },
+    "previous_state_known": {
+      "type": "boolean",
+      "source": "N20 / adjacent archived origins",
+      "description": "True only for an immediately preceding assigned calendar origin.",
+      "nullable": true
+    },
+    "profile_changed": {
+      "type": "boolean",
+      "source": "verified adapter",
+      "description": "True or false only when preceding consecutive origin and current assignment are known.",
+      "nullable": true
+    },
+    "elapsed_observed_state_months": {
+      "type": "integer",
+      "source": "N20",
+      "description": "Elapsed observed residence to origin, never completed future spell.",
+      "nullable": true,
+      "minimum": 1
+    },
+    "demand_review_requested": {
+      "type": "boolean",
+      "source": "human assumption",
+      "description": "Whether comparable historical demand change assessment is requested.",
+      "nullable": false
+    },
+    "historical_reference": {
+      "type": "number",
+      "source": "verified historical data / explicit human scenario",
+      "description": "Same provider and Type 1 target month in previous year preferred; confirm comparability, scope and availability.",
+      "nullable": true,
+      "minimum": 0,
+      "unit": "attendances"
+    },
+    "reference_comparable": {
+      "type": "boolean",
+      "source": "verified adapter / human assumption",
+      "description": "Explicit comparability of reference to target scope; unknown is not true.",
+      "nullable": true
+    },
+    "reference_status": {
+      "type": "string",
+      "source": "verified adapter",
+      "description": "Reference readiness including zero denominator.",
+      "nullable": false,
+      "enum": [
+        "valid",
+        "missing",
+        "incomparable",
+        "zero",
+        "not_requested"
+      ]
+    },
+    "demand_tolerance_pct": {
+      "type": "number",
+      "source": "human assumption",
+      "description": "Explicit symmetric demand variation tolerance, not NHS policy.",
+      "nullable": true,
+      "minimum": 0,
+      "unit": "percent"
+    },
+    "demand_change_pct": {
+      "type": "number",
+      "source": "derived",
+      "description": "100*(prediction-reference)/reference only with positive comparable reference.",
+      "nullable": true,
+      "unit": "percent"
+    },
+    "negative_demand_tolerance_pct": {
+      "type": "number",
+      "source": "derived",
+      "description": "Negative of explicitly supplied nonnegative demand tolerance.",
+      "nullable": true,
+      "maximum": 0,
+      "unit": "percent"
+    },
+    "demand_context_valid": {
+      "type": "boolean",
+      "source": "verified adapter",
+      "description": "Requested comparison has positive comparable reference and valid explicit tolerance.",
+      "nullable": false
+    },
+    "capacity_review_requested": {
+      "type": "boolean",
+      "source": "human assumption",
+      "description": "Whether capacity scenario analysis is requested.",
+      "nullable": false
+    },
+    "assumed_capacity": {
+      "type": "number",
+      "source": "human assumption",
+      "description": "User-entered comparable monthly Type 1 attendance-handling capacity assumption, not measured NHS capacity.",
+      "nullable": true,
+      "minimum": 0,
+      "unit": "attendances"
+    },
+    "capacity_comparable": {
+      "type": "boolean",
+      "source": "human assumption",
+      "description": "Explicit confirmation same provider, month and attendance units; unknown is not true.",
+      "nullable": true
+    },
+    "capacity_context_valid": {
+      "type": "boolean",
+      "source": "verified adapter",
+      "description": "Requested scenario has comparable finite nonnegative capacity and valid selected interval.",
+      "nullable": false
+    },
+    "review_facts_complete": {
+      "type": "boolean",
+      "source": "verified adapter",
+      "description": "Core evidence, time, interval, cluster/envelope and previous-state facts known; requested optional contexts valid. Unknowns prevent fallback.",
+      "nullable": false
+    },
+    "no_other_recommendations": {
+      "type": "boolean",
+      "source": "inference resolution",
+      "description": "Computed only after R01-R14 evaluation and suppression. True only if no nonfallback action remains.",
+      "nullable": false
+    },
+    "historical_reliability_context": {
+      "type": "object",
+      "source": "N19",
+      "description": "Retrospective group diagnostics for explanation only; not an original-date fact or risk probability.",
+      "nullable": true
+    },
+    "review_status": {
+      "type": "string",
+      "source": "human review",
+      "description": "Human decision status; never triggers an autonomous action.",
+      "nullable": true,
+      "enum": [
+        "accept",
+        "modify",
+        "reject",
+        "defer"
+      ]
+    }
+  }
+}

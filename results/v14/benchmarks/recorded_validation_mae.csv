@@ -1,0 +1,5 @@
+experiment,model,role,validation_mae_recorded_n18_frozen_spec
+E01,latest_published,statistical_benchmark,656.442837
+E02,hist_gradient_boosting,supervised_benchmark,538.059168
+E03,hist_gradient_boosting,raw_feature_control,530.964096
+E05,hist_gradient_boosting,selected_hybrid,530.420218

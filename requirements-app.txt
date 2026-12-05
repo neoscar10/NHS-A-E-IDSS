@@ -1,0 +1,4 @@
+-r requirements-n19.txt
+streamlit>=1.40,<2
+altair>=5,<7
+-r requirements-n23.txt

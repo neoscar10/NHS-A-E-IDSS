@@ -1,0 +1,581 @@
+{
+  "version": "1.0.0",
+  "status": "research_prototype",
+  "rules": [
+    {
+      "rule_id": "R01",
+      "version": "1.0.0",
+      "category": "integrity",
+      "priority": "P0",
+      "scope": "global",
+      "conditions": {
+        "any": [
+          {
+            "fact": "evidence_verified",
+            "operator": "eq",
+            "value": false
+          },
+          {
+            "fact": "forecast_available",
+            "operator": "eq",
+            "value": false
+          }
+        ]
+      },
+      "action": {
+        "id": "OBTAIN_VERIFIED_EVIDENCE",
+        "title": "Obtain verified evidence",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "No available, verified forecast; withhold dependent actions.",
+      "evidence_refs": [
+        "S03",
+        "EVID08"
+      ],
+      "limitations": [
+        "No forecast recommendation until evidence is restored."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype",
+      "blocks": [
+        "all_non_global"
+      ]
+    },
+    {
+      "rule_id": "R02",
+      "version": "1.0.0",
+      "category": "integrity",
+      "priority": "P0",
+      "scope": "global",
+      "conditions": {
+        "all": [
+          {
+            "fact": "temporal_valid",
+            "operator": "eq",
+            "value": false
+          }
+        ]
+      },
+      "action": {
+        "id": "INVESTIGATE_TIMING",
+        "title": "Investigate reporting or temporal integrity",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "Origin, decision date or publication cutoff is not valid.",
+      "evidence_refs": [
+        "S03",
+        "EVID08"
+      ],
+      "limitations": [
+        "Unknown cutoff fails closed."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype",
+      "blocks": [
+        "all_non_global"
+      ]
+    },
+    {
+      "rule_id": "R03",
+      "version": "1.0.0",
+      "category": "integrity",
+      "priority": "P1",
+      "scope": "demand",
+      "conditions": {
+        "all": [
+          {
+            "fact": "demand_review_requested",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "fact": "reference_status",
+                "operator": "eq",
+                "value": "missing"
+              },
+              {
+                "fact": "reference_status",
+                "operator": "eq",
+                "value": "incomparable"
+              },
+              {
+                "fact": "reference_status",
+                "operator": "eq",
+                "value": "zero"
+              }
+            ]
+          }
+        ]
+      },
+      "action": {
+        "id": "OBTAIN_REFERENCE",
+        "title": "Obtain a comparable historical reference",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "Percentage change requires a positive comparable historical reference.",
+      "evidence_refs": [
+        "S03",
+        "EVID07"
+      ],
+      "limitations": [
+        "Zero or missing reference does not mean zero demand."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype",
+      "blocks": [
+        "demand_direction"
+      ]
+    },
+    {
+      "rule_id": "R04",
+      "version": "1.0.0",
+      "category": "reliability",
+      "priority": "P1",
+      "scope": "profile",
+      "conditions": {
+        "all": [
+          {
+            "fact": "outside_development_envelope",
+            "operator": "eq",
+            "value": true
+          }
+        ]
+      },
+      "action": {
+        "id": "REVIEW_FORECAST_RELIABILITY",
+        "title": "Review forecast reliability",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "The frozen distance reference is exceeded; retrospective errors were higher in this group.",
+      "evidence_refs": [
+        "EVID05",
+        "EVID06",
+        "S02"
+      ],
+      "limitations": [
+        "Retrospective association, not individual risk or formal escalation."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype"
+    },
+    {
+      "rule_id": "R05",
+      "version": "1.0.0",
+      "category": "reliability",
+      "priority": "P2",
+      "scope": "width",
+      "conditions": {
+        "all": [
+          {
+            "fact": "width_context_valid",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "fact": "relative_width_pct",
+            "operator": "gt",
+            "rhs_fact": "width_tolerance_pct"
+          }
+        ]
+      },
+      "action": {
+        "id": "CONSIDER_CONTINGENCY",
+        "title": "Examine alternative demand scenarios",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "The selected interval is wider than the explicit local tolerance.",
+      "evidence_refs": [
+        "S02",
+        "EVID06"
+      ],
+      "limitations": [
+        "Tolerance is a human scenario assumption, not an NHS threshold."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype"
+    },
+    {
+      "rule_id": "R06",
+      "version": "1.0.0",
+      "category": "reliability",
+      "priority": "P0",
+      "scope": "interval",
+      "conditions": {
+        "all": [
+          {
+            "fact": "interval_valid",
+            "operator": "eq",
+            "value": false
+          }
+        ]
+      },
+      "action": {
+        "id": "WITHHOLD_INTERVAL_ADVICE",
+        "title": "Withhold interval-dependent recommendations",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "Missing or inconsistent bounds invalidate interval reasoning.",
+      "evidence_refs": [
+        "S02",
+        "EVID06"
+      ],
+      "limitations": [
+        "Valid point forecasts and unaffected descriptive facts can still be reviewed."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype",
+      "blocks": [
+        "width",
+        "capacity"
+      ]
+    },
+    {
+      "rule_id": "R07",
+      "version": "1.0.0",
+      "category": "profile",
+      "priority": "P2",
+      "scope": "profile",
+      "conditions": {
+        "all": [
+          {
+            "fact": "cluster_id",
+            "operator": "eq",
+            "value": 1
+          }
+        ]
+      },
+      "action": {
+        "id": "CONSIDER_CONTINGENCY",
+        "title": "Consider demand contingency scenarios",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "Historical demand variability is relatively higher.",
+      "evidence_refs": [
+        "S03",
+        "EVID01"
+      ],
+      "limitations": [
+        "Cluster labels do not establish pressure, staffing needs or risk."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype"
+    },
+    {
+      "rule_id": "R08",
+      "version": "1.0.0",
+      "category": "profile",
+      "priority": "P1",
+      "scope": "profile",
+      "conditions": {
+        "all": [
+          {
+            "fact": "previous_state_known",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "fact": "profile_changed",
+            "operator": "eq",
+            "value": true
+          }
+        ]
+      },
+      "action": {
+        "id": "INVESTIGATE_PROFILE_CHANGE",
+        "title": "Investigate recent operational or reporting changes",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "A change is observed between consecutive assigned origins.",
+      "evidence_refs": [
+        "S03",
+        "EVID02"
+      ],
+      "limitations": [
+        "Gaps do not establish transitions; cause is unknown."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype"
+    },
+    {
+      "rule_id": "R09",
+      "version": "1.0.0",
+      "category": "direction",
+      "priority": "P2",
+      "scope": "demand_direction",
+      "conditions": {
+        "all": [
+          {
+            "fact": "demand_context_valid",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "fact": "demand_change_pct",
+            "operator": "gt",
+            "rhs_fact": "demand_tolerance_pct"
+          }
+        ]
+      },
+      "action": {
+        "id": "REVIEW_CAPACITY_ASSUMPTIONS",
+        "title": "Review upcoming capacity planning assumptions",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "Point forecast exceeds the comparable reference by more than the explicit tolerance.",
+      "evidence_refs": [
+        "S01",
+        "S02",
+        "S06"
+      ],
+      "limitations": [
+        "Change in predicted demand is not a capacity shortfall."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype"
+    },
+    {
+      "rule_id": "R10",
+      "version": "1.0.0",
+      "category": "direction",
+      "priority": "P2",
+      "scope": "demand_direction",
+      "conditions": {
+        "all": [
+          {
+            "fact": "demand_context_valid",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "fact": "demand_change_pct",
+            "operator": "lt",
+            "rhs_fact": "negative_demand_tolerance_pct"
+          }
+        ]
+      },
+      "action": {
+        "id": "REVIEW_DOWNWARD_ASSUMPTIONS",
+        "title": "Review downward demand assumptions",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "Point forecast falls below the comparable reference by more than the explicit tolerance.",
+      "evidence_refs": [
+        "S01",
+        "S02",
+        "S06"
+      ],
+      "limitations": [
+        "Never recommend reducing resources automatically."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype"
+    },
+    {
+      "rule_id": "R11",
+      "version": "1.0.0",
+      "category": "capacity",
+      "priority": "P1",
+      "scope": "capacity",
+      "conditions": {
+        "all": [
+          {
+            "fact": "capacity_context_valid",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "fact": "assumed_capacity",
+            "operator": "lt",
+            "rhs_fact": "lower"
+          }
+        ]
+      },
+      "action": {
+        "id": "PRIORITISE_CAPACITY_REVIEW",
+        "title": "Prioritise review of the proposed capacity plan",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "Assumed capacity is below the selected interval lower bound.",
+      "evidence_refs": [
+        "S01",
+        "S02"
+      ],
+      "limitations": [
+        "Scenario arithmetic; not a measured service shortfall or escalation."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype"
+    },
+    {
+      "rule_id": "R12",
+      "version": "1.0.0",
+      "category": "capacity",
+      "priority": "P2",
+      "scope": "capacity",
+      "conditions": {
+        "all": [
+          {
+            "fact": "capacity_context_valid",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "fact": "assumed_capacity",
+            "operator": "gte",
+            "rhs_fact": "lower"
+          },
+          {
+            "fact": "assumed_capacity",
+            "operator": "lt",
+            "rhs_fact": "prediction"
+          }
+        ]
+      },
+      "action": {
+        "id": "REVIEW_CAPACITY_AND_CONTINGENCY",
+        "title": "Review capacity assumptions and contingency options",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "Assumed capacity is at or above the lower bound but below the forecast.",
+      "evidence_refs": [
+        "S01",
+        "S02"
+      ],
+      "limitations": [
+        "No probability of exceeding actual capacity is inferred."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype"
+    },
+    {
+      "rule_id": "R13",
+      "version": "1.0.0",
+      "category": "capacity",
+      "priority": "P2",
+      "scope": "capacity",
+      "conditions": {
+        "all": [
+          {
+            "fact": "capacity_context_valid",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "fact": "assumed_capacity",
+            "operator": "gte",
+            "rhs_fact": "prediction"
+          },
+          {
+            "fact": "assumed_capacity",
+            "operator": "lt",
+            "rhs_fact": "upper"
+          }
+        ]
+      },
+      "action": {
+        "id": "CONSIDER_CONTINGENCY",
+        "title": "Consider contingency options for higher demand",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "Assumed capacity covers the point forecast but not the upper bound.",
+      "evidence_refs": [
+        "S01",
+        "S02"
+      ],
+      "limitations": [
+        "Nominal interval coverage is not guaranteed."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype"
+    },
+    {
+      "rule_id": "R14",
+      "version": "1.0.0",
+      "category": "capacity",
+      "priority": "P3",
+      "scope": "capacity",
+      "conditions": {
+        "all": [
+          {
+            "fact": "capacity_context_valid",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "fact": "assumed_capacity",
+            "operator": "gte",
+            "rhs_fact": "upper"
+          }
+        ]
+      },
+      "action": {
+        "id": "RECORD_SCENARIO_ALIGNMENT",
+        "title": "Record scenario alignment and review assumptions",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "Assumed capacity is at or above the selected upper bound.",
+      "evidence_refs": [
+        "S01",
+        "S02"
+      ],
+      "limitations": [
+        "Does not establish safe capacity or cancel reliability concerns."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype"
+    },
+    {
+      "rule_id": "R15",
+      "version": "1.0.0",
+      "category": "fallback",
+      "priority": "P3",
+      "scope": "fallback",
+      "conditions": {
+        "all": [
+          {
+            "fact": "review_facts_complete",
+            "operator": "eq",
+            "value": true
+          },
+          {
+            "fact": "no_other_recommendations",
+            "operator": "eq",
+            "value": true
+          }
+        ]
+      },
+      "action": {
+        "id": "ROUTINE_MONITORING",
+        "title": "Continue routine demand monitoring",
+        "suggested_owner": "Operational planning team",
+        "human_review_required": true
+      },
+      "rationale": "Required facts are known and no other recommendation remains.",
+      "evidence_refs": [
+        "S02"
+      ],
+      "limitations": [
+        "No guarantee of safe operation; not a clinical clearance."
+      ],
+      "validation_status": "proposed",
+      "approval_status": "research_prototype",
+      "phase": "fallback"
+    }
+  ]
+}

@@ -12,12 +12,12 @@
 Across all `223` distinct NHS provider codes in the M06 calendar:
 - `125` codes recorded at least one positive Type 1 attendance; `124` qualified as provisional forecasting candidates (`5,599` origins). Only `RBZ` (3 observed months before merging into `RH8`) had positive Type 1 activity without ever reaching the 12-month history threshold.
 - `98` codes recorded exclusively zero Type 1 attendances (`0` eligible origins).
-- `0` codes had mixed zero-and-positive Type 1 histories, and `0` codes had `parent_org` (NHS England region) variations.
+- `0` codes had mixed zero-and-positive Type 1 histories and `0` codes had `parent_org` (NHS England region) variations.
 - **All `12` internal-gap providers** identified by M05 are non-Type-1 providers (`0` positive Type 1 attendances, `0` eligible origins).
-- **Of the `18` name-variant providers** identified by M05, `13` are in the provisional eligible cohort (`3` acute mergers, `2` acute-community mergers with stable Type 1 volume, `7` simple title/name rebrands, and `1` title rebrand `RWD` with a separate unresolved Type 1/Other step shift) and `5` are non-Type-1 providers (`0` eligible origins).
+- **Of the `18` name-variant providers** identified by M05, `13` are in the provisional eligible cohort (`3` acute mergers, `2` acute-community mergers with stable Type 1 volume, `7` simple title/name rebrands and `1` title rebrand `RWD` with a separate unresolved Type 1/Other step shift) and `5` are non-Type-1 providers (`0` eligible origins).
 - **Beyond the M05 name-variant list**, continuity screening identified **2 silent acute-to-acute mergers with no name change** (`RA4 -> RH5` and `RAP -> RAL`) and **5 additional unresolved Type 1 $\leftrightarrow$ Other A&E step changes** (`RXN`, `RVV`, `RTR`, `RJL`, `RTK`), plus `RWD` (`6` unresolved step-change trusts total).
 
-No provider codes were merged, renamed, or removed from the main provisional cohort. Cases with material Type 1 structural breaks (`15` eligible providers, `585` origins) are flagged for review and excluded only in the companion sensitivity cohort (`109` providers, `5,014` origins).
+No provider codes were merged, renamed or removed from the main provisional cohort. Cases with material Type 1 structural breaks (`15` eligible providers, `585` origins) are flagged for review and excluded only in the companion sensitivity cohort (`109` providers, `5,014` origins).
 
 ---
 
@@ -64,7 +64,7 @@ All five acute Type 1 mergers in England during `2022-01` – `2026-09` are corr
 
 ## 4. Unresolved Material Type 1 vs. Other A&E Step Changes (`review_required`)
 
-M03's exploratory change screen (`>= 2,000` absolute and `>= 100%` relative MoM change) flagged `0` rows (`docs/m03_type1_change_candidates.csv` is empty). Screening at a persistent 3-month shift threshold (`|MoM diff| >= 1,500`, `|MoM rel| >= 25%`, and `|3m step| >= 24%`) identified **6 non-merger eligible trusts** with large, sustained shifts between `type1_attendances` and `other_attendances` while combined total A&E attendance stayed comparatively stable:
+M03's exploratory change screen (`>= 2,000` absolute and `>= 100%` relative MoM change) flagged `0` rows (`docs/m03_type1_change_candidates.csv` is empty). Screening at a persistent 3-month shift threshold (`|MoM diff| >= 1,500`, `|MoM rel| >= 25%` and `|3m step| >= 24%`) identified **6 non-merger eligible trusts** with large, sustained shifts between `type1_attendances` and `other_attendances` while combined total A&E attendance stayed comparatively stable:
 
 | Code | Trust Name | Shift Month | Type 1 Pre-3m $\to$ Post-3m | Other A&E Pre-3m $\to$ Post-3m | Total A&E Pre-3m $\to$ Post-3m | Status |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -1,0 +1,20 @@
+name: V1.5 Streamlit regression checks
+on:
+  push:
+    branches: [feature/neural-forecasting]
+    paths: ['app/**', 'tests/test_v15_app.py', '.github/workflows/v15-app.yml', 'requirements-app.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-app.txt
+      - run: python -m compileall -q app
+      - run: python -m pytest -q tests/test_streamlit_app.py tests/test_v14_app.py tests/test_v15_app.py tests/test_knowledge_base.py tests/test_inference_engine.py tests/test_decision_evaluation.py -rs
