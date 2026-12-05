@@ -1,0 +1,19 @@
+name: N30 expected utility checks
+on:
+  push:
+    branches: [feature/neural-forecasting]
+    paths: ['src/models/expected_utility.py','tests/test_expected_utility.py','notebooks/30_expected_utility_decision.ipynb','.github/workflows/n30-utility.yml','app/neural_evidence.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  decision:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-app.txt
+      - run: python -m compileall -q src/models/expected_utility.py
+      - run: python -m pytest -q tests/test_expected_utility.py

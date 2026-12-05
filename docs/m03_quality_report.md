@@ -1,4 +1,4 @@
-# NHS A&E M03 — Data Quality Validation
+# NHS A&E M03 - Data Quality Validation
 
 ## Source and unit of analysis
 

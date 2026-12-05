@@ -1,0 +1,4 @@
+# Fingerprinted committed result bytes must not be transformed by checkout.
+results/v14/** -text
+results/research_summary/** -text
+results/n32_summary/** -text

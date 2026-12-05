@@ -1,0 +1,164 @@
+{
+  "version": "1.0.0",
+  "notes": "External sources are contextual references from the research design, not evidence of rule effectiveness. Project findings are reported from N15-N20; consult original versioned outputs for replication. Later evidence is not represented as available at the historical decision date.",
+  "entries": [
+    {
+      "id": "S01",
+      "kind": "external",
+      "author": "NHS England",
+      "title": "Demand and capacity emergency department model",
+      "url": "https://www.england.nhs.uk/ourwork/demand-and-capacity/service-level-demand-and-capacity-planning/models/demand-and-capacity-emergency-department-model/",
+      "contribution": "Demand/capacity comparison; short-term model with richer inputs, not direct validation of monthly rules.",
+      "strength": "contextual_rationale",
+      "rule_validation": false
+    },
+    {
+      "id": "S02",
+      "kind": "external",
+      "author": "NHS England",
+      "title": "Planning framework for the NHS in England",
+      "url": "https://www.england.nhs.uk/long-read/planning-framework-for-the-nhs-in-england/",
+      "contribution": "Planning scenarios and testing assumptions; no endorsed numerical trigger in this project.",
+      "strength": "contextual_rationale",
+      "rule_validation": false
+    },
+    {
+      "id": "S03",
+      "kind": "external",
+      "author": "NHS England",
+      "title": "The Model Emergency Department",
+      "url": "https://www.england.nhs.uk/long-read/the-model-emergency-department-high-performing-urgent-and-emergency-care-pathways/",
+      "contribution": "Operational variation, reporting and demand modelling context.",
+      "strength": "contextual_rationale",
+      "rule_validation": false
+    },
+    {
+      "id": "S04",
+      "kind": "external",
+      "author": "NHS England",
+      "title": "Integrated OPEL framework 2024 to 2026",
+      "url": "https://www.england.nhs.uk/long-read/integrated-opel-framework-2024-to-2026/",
+      "contribution": "Historical framework reference for scope boundary only; do not calculate OPEL or claim current escalation policy.",
+      "strength": "contextual_rationale",
+      "rule_validation": false
+    },
+    {
+      "id": "S05",
+      "kind": "external",
+      "author": "Sutton et al. (2020)",
+      "title": "An overview of clinical decision support systems: benefits, risks, and strategies for success",
+      "url": "https://doi.org/10.1038/s41746-020-0221-y",
+      "contribution": "Knowledge representation and inference architecture; not operational rule validation.",
+      "strength": "contextual_rationale",
+      "rule_validation": false
+    },
+    {
+      "id": "S06",
+      "kind": "external",
+      "author": "Systematic review (2023)",
+      "title": "Predicting hospital emergency department visits accurately: A systematic review",
+      "url": "https://doi.org/10.1002/hpm.3629",
+      "contribution": "Forecasting research context, not validation of proposed action thresholds.",
+      "strength": "contextual_rationale",
+      "rule_validation": false
+    },
+    {
+      "id": "S07",
+      "kind": "external",
+      "author": "Systematic review (2022)",
+      "title": "Systematic review of rule-based clinical decision support technologies",
+      "url": "https://doi.org/10.1007/s12553-022-00672-9",
+      "contribution": "Rule-based decision support background; clinical setting differs from aggregate operational planning.",
+      "strength": "contextual_rationale",
+      "rule_validation": false
+    },
+    {
+      "id": "EVID01",
+      "kind": "project",
+      "stage": "N15",
+      "title": "Two operational profiles selected (relative demand stability and higher variability).",
+      "method_path": "docs/CLUSTER_SELECTION.md",
+      "contribution": "Selection and descriptive interpretation, not risk classification.",
+      "strength": "reported_experimental_evidence",
+      "rule_validation": false,
+      "availability": "post_evaluation_research_context"
+    },
+    {
+      "id": "EVID02",
+      "kind": "project",
+      "stage": "N16",
+      "title": "Eight changes in 1,332 adjacent assigned pairs in 2025.",
+      "method_path": "docs/CLUSTER_TRANSITIONS.md",
+      "contribution": "Exploratory observations with overlapping rolling windows; no causal interpretation.",
+      "strength": "reported_experimental_evidence",
+      "rule_validation": false,
+      "availability": "post_evaluation_research_context"
+    },
+    {
+      "id": "EVID03",
+      "kind": "project",
+      "stage": "N18",
+      "title": "E02 retrospective MAE 396.35 attendances.",
+      "method_path": "docs/RETROSPECTIVE_EVALUATION.md",
+      "contribution": "Post-retrospective prototype design choice, not independent selection.",
+      "strength": "reported_experimental_evidence",
+      "rule_validation": false,
+      "availability": "post_evaluation_research_context"
+    },
+    {
+      "id": "EVID04",
+      "kind": "project",
+      "stage": "N18",
+      "title": "E05 retrospective MAE 409.03 attendances; no consistent incremental clustering improvement.",
+      "method_path": "docs/RETROSPECTIVE_EVALUATION.md",
+      "contribution": "Retain locked comparator; do not claim hybrid superiority.",
+      "strength": "reported_experimental_evidence",
+      "rule_validation": false,
+      "availability": "post_evaluation_research_context"
+    },
+    {
+      "id": "EVID05",
+      "kind": "project",
+      "stage": "N19",
+      "title": "E02 inside-envelope MAE 370.43; outside-envelope MAE 718.01 (81 outside observations across 14 codes).",
+      "method_path": "docs/FORECAST_RELIABILITY.md",
+      "contribution": "Exploratory retrospective group association; not individual risk.",
+      "strength": "reported_experimental_evidence",
+      "rule_validation": false,
+      "availability": "post_evaluation_research_context"
+    },
+    {
+      "id": "EVID06",
+      "kind": "project",
+      "stage": "N19",
+      "title": "E02 outside-envelope nominal 80% interval empirical coverage 69.14%.",
+      "method_path": "docs/FORECAST_RELIABILITY.md",
+      "contribution": "Group-level retrospective result, not a guaranteed probability.",
+      "strength": "reported_experimental_evidence",
+      "rule_validation": false,
+      "availability": "post_evaluation_research_context"
+    },
+    {
+      "id": "EVID07",
+      "kind": "project",
+      "stage": "N19",
+      "title": "Recent attendance and rolling means dominate E02 SHAP attribution.",
+      "method_path": "docs/FORECAST_RELIABILITY.md",
+      "contribution": "Model attribution, not causal importance.",
+      "strength": "reported_experimental_evidence",
+      "rule_validation": false,
+      "availability": "post_evaluation_research_context"
+    },
+    {
+      "id": "EVID08",
+      "kind": "project",
+      "stage": "N20",
+      "title": "October and November 2026 snapshot forecasts generated without observed target labels.",
+      "method_path": "docs/DECISION_SUPPORT.md",
+      "contribution": "Historical unlabelled snapshot demonstration, not live NHS service.",
+      "strength": "reported_experimental_evidence",
+      "rule_validation": false,
+      "availability": "post_evaluation_research_context"
+    }
+  ]
+}

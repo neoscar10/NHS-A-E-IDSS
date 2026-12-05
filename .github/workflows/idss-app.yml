@@ -1,0 +1,33 @@
+name: Streamlit IDSS application checks
+on:
+  push:
+    branches: [feature/unsupervised-learning]
+    paths:
+      - 'app/**'
+      - 'knowledge_base/**'
+      - 'evaluation/**'
+      - 'src/models/inference_engine.py'
+      - 'src/models/scenario_engine.py'
+      - 'src/models/decision_evaluation.py'
+      - '.streamlit/config.toml'
+      - 'requirements-app.txt'
+      - 'tests/test_streamlit_app.py'
+      - '.github/workflows/idss-app.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install application dependencies
+        run: python -m pip install -r requirements-app.txt
+      - name: Compile application
+        run: python -m compileall -q app
+      - name: Run UI and adapter checks
+        run: python -m pytest -q tests/test_streamlit_app.py tests/test_knowledge_base.py tests/test_inference_engine.py tests/test_decision_evaluation.py -rs

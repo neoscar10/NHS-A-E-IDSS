@@ -1,0 +1,13 @@
+experiment,method,worst_size_coverage_error,mean_relative_width_pct,development_preferred
+E01,size_binned,0.172973,23.313952,True
+E01,log,0.175410,23.398892,False
+E01,relative,0.175410,23.503883,False
+E01,fixed_absolute,0.175410,25.472998,False
+E01b,relative,0.070000,17.398576,True
+E01b,log,0.082353,17.767202,False
+E01b,size_binned,0.104688,17.554680,False
+E01b,fixed_absolute,0.237500,18.103060,False
+E01c,size_binned,0.100901,15.516484,True
+E01c,log,0.109910,15.200388,False
+E01c,relative,0.118919,15.127757,False
+E01c,fixed_absolute,0.214063,16.912482,False

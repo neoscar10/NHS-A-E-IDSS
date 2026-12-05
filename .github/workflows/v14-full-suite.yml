@@ -1,0 +1,42 @@
+name: V1.4 full test suite and reproduction checks
+on:
+  push:
+    branches: [feature/unsupervised-learning]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install all dependencies
+        run: python -m pip install -r requirements-app.txt
+      - name: Record CI environment
+        run: python scripts/record_environment.py --label ci-run --note "GitHub Actions; not the original research environment"
+      - name: Isolated M01-M06 rebuild from committed raw CSVs
+        run: python scripts/rebuild_m06.py
+      - name: M06 reproduction against the archived manifest (column-by-column)
+        run: python scripts/check_m06_reproduction.py --rebuilt "$(ls .work/v14_rebuild/data/processed/m06/*/ae_provider_calendar_final.csv | tail -1)" --out .work/ci_reproducibility
+      - name: Full pytest suite (real-evidence tests skip without outputs/)
+        run: python -m pytest -q -rs
+      - name: Regenerate V1.4 results and compare with committed fingerprints
+        run: |
+          python scripts/run_v14.py --out .work/ci_v14
+          python - <<'EOF'
+          import json, pathlib, sys
+          bad = []
+          for meta in pathlib.Path("results/v14").glob("*/metadata.json"):
+              stage = meta.parent.name
+              committed = json.loads(meta.read_text())["sha256"]
+              fresh = json.loads((pathlib.Path(".work/ci_v14") / stage / "metadata.json").read_text())["sha256"]
+              if committed != fresh:
+                  bad.append(stage)
+          print("V1.4 results reproduce committed fingerprints" if not bad else f"MISMATCH: {bad}")
+          sys.exit(1 if bad else 0)
+          EOF

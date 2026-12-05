@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "status": "not_published",
+  "approved_for_publication": false,
+  "label": null,
+  "archive_name": null,
+  "archive_sha256": null,
+  "inventory_sha256": null,
+  "location": null,
+  "approved_by": null,
+  "approved_utc": null,
+  "note": "Fill in only after the archive produced by scripts/package_evidence.py has been reviewed against its checklist and publication has been approved by the repository owner."
+}

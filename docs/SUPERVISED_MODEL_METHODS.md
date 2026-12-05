@@ -5,7 +5,7 @@
 This document specifies the three initial supervised regression candidates built in Step 8 ([src/models/supervised_models.py](../src/models/supervised_models.py), tested in [tests/test_supervised_models.py](../tests/test_supervised_models.py), demonstrated in [notebooks/09_supervised_models.ipynb](../notebooks/09_supervised_models.ipynb)).
 
 - **Objective:** Establish reproducible, leakage-safe regression pipelines using the exact 13 core predictors and the publication-aware historical training fold.
-- **Step 8 boundary:** Initial model fitting and in-sample sanity verification only. No hyperparameter search, no 2025 validation scoring/comparison, and no 2026 test evaluation are performed here (reserved for Step 9+).
+- **Step 8 boundary:** Initial model fitting and in-sample sanity verification only. No hyperparameter search, no 2025 validation scoring/comparison and no 2026 test evaluation are performed here (reserved for Step 9+).
 
 ---
 
@@ -40,7 +40,7 @@ Enforced programmatically by `get_core_feature_columns()` and `prepare_feature_m
 13. `target_month_cos` ($\cos(2\pi \cdot \text{target\_month}/12)$)
 
 - **Target label:** `target_type1_attendances` (never in predictor matrix $X$).
-- **Explicitly excluded from initial predictors:** `org_code`, `target_year`, other metadata/date columns, unpublished month $T - 1$, target month $T$, the 6 optional operational features (admissions / 4-hour metrics), and retrospective continuity/sensitivity flags.
+- **Explicitly excluded from initial predictors:** `org_code`, `target_year`, other metadata/date columns, unpublished month $T - 1$, target month $T$, the 6 optional operational features (admissions / 4-hour metrics) and retrospective continuity/sensitivity flags.
 
 ---
 
@@ -58,7 +58,7 @@ The initial reproducible fit simulates the **January 2025 (`2025-01`)** forecast
 
 ---
 
-## 5. Preprocessing, Missing Values, and Non-Negative Prediction Policy
+## 5. Preprocessing, Missing Values and Non-Negative Prediction Policy
 
 - **Training-only preprocessing:** `StandardScaler` is encapsulated strictly inside Ridge's scikit-learn `Pipeline`. Calling `fit_model("ridge", train_df)` fits scaling means and standard deviations solely on the supplied historical training fold (`scaler.n_samples_seen_ == 2,567` for the initial `2025-01` fold). Tree models (`random_forest`, `hist_gradient_boosting`) receive unscaled features directly.
 - **Missing-value treatment:** No imputation is applied to `type1_origin_lag_12`. All three candidates fit on the identical complete-core training population (`complete_core_only=True`), ensuring fair comparison without synthetic lag inflation.
@@ -66,7 +66,7 @@ The initial reproducible fit simulates the **January 2025 (`2025-01`)** forecast
 
 ---
 
-## 6. Reproducibility, Environment, and Local Artefacts
+## 6. Reproducibility, Environment and Local Artefacts
 
 - **Verified data provenance:**
   - Frozen M06 CSV: `.work/rebuild/data/processed/m06/20261121T204848Z_03520dac/ae_provider_calendar_final.csv` (`sha256: 16500cdcd05cb1cd4cac4e8b6b973c5586770696c2cf115f5157b9051a146aef`)
@@ -75,7 +75,7 @@ The initial reproducible fit simulates the **January 2025 (`2025-01`)** forecast
   - `Python 3.12.10`, `scikit-learn 1.9.1`, `scipy 1.18.1`, `joblib 1.6.0`, `numpy 2.5.5`, `pandas 2.3.3`
 - **Local Git-ignored artefacts (`outputs/models/initial_fit/`):**
   - `ridge_2025-01.joblib`, `random_forest_2025-01.joblib`, `hist_gradient_boosting_2025-01.joblib`
-  - `initial_fit_metadata_2025-01.json` (records dataset SHA-256s, 13 features, cutoff, configurations, preprocessing stats, artefact hashes, and `validation_evaluated: false`, `test_evaluated: false`)
+  - `initial_fit_metadata_2025-01.json` (records dataset SHA-256s, 13 features, cutoff, configurations, preprocessing stats, artefact hashes and `validation_evaluated: false`, `test_evaluated: false`)
 - **Reproduction command:**
   ```powershell
   .\.venv\Scripts\python.exe -m src.models.supervised_models
@@ -83,8 +83,8 @@ The initial reproducible fit simulates the **January 2025 (`2025-01`)** forecast
 
 ---
 
-## 7. Limitations and Items for Step 9 Validation
+## 7. Limitations
 
-1. **No out-of-sample evidence yet:** Step 8 verifies fitting and reproducibility only; true predictive performance against the Step 7 baselines (`MAE 656.44`, `RMSE 914.66`, `WAPE 5.74%`) will be measured via expanding-window 2025 validation in Step 9.
-2. **Tree extrapolation on large or newly merged trusts:** Tree models (`RandomForestRegressor`, `HistGradientBoostingRegressor`) cannot extrapolate beyond the maximum attendance seen in the training fold; Step 9 validation should inspect large trusts and post-merger `RAL` (`2025-01`) vs. Ridge's linear extrapolation.
-3. **Optional operational features & hyperparameter tuning:** Ablating the 6 optional operational features (admissions / 4-hour metrics) and tuning regularisation/tree depth strictly on 2025 validation remain for Step 9.
+1. **Out-of-sample evidence:** this step verifies fitting and reproducibility only. The 2025 expanding-window validation was carried out in notebook 17 (`results/research_summary/validation_2025_supervised_metrics.csv`).
+2. **Tree extrapolation on large or newly merged trusts:** Tree models (`RandomForestRegressor`, `HistGradientBoostingRegressor`) cannot extrapolate beyond the maximum attendance seen in the training fold. Large trusts and post-merger `RAL` (`2025-01`) deserve separate inspection.
+3. **Fixed hyperparameters:** notebooks 09 to 18 used the fixed settings above with no tuning. Notebook 32 adds a publication-aware hyperparameter search on 2024 data ([method](HYPERPARAMETER_OPTIMISATION.md)).

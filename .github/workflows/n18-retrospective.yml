@@ -1,0 +1,36 @@
+name: N18 locked retrospective checks
+on:
+  push:
+    branches: [feature/unsupervised-learning]
+    paths:
+      - 'src/models/retrospective_evaluation.py'
+      - 'notebooks/18_retrospective_evaluation.ipynb'
+      - 'tests/test_retrospective_evaluation.py'
+      - 'docs/N18_FROZEN_SPEC.json'
+      - '.github/workflows/n18-retrospective.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  retrospective:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Validate notebook structure and compile cells
+        run: |
+          python - <<'PY'
+          import nbformat
+          nb = nbformat.read('notebooks/18_retrospective_evaluation.ipynb', as_version=4)
+          nbformat.validate(nb)
+          for cell in nb.cells:
+              if cell.cell_type == 'code':
+                  compile(cell.source, '<notebook>', 'exec')
+          PY
+      - name: Run locked retrospective checks
+        run: python -m pytest -q tests/test_retrospective_evaluation.py -rs

@@ -1,0 +1,45 @@
+{
+  "archived_comparison_source": "byte_exact_reconstruction_sha256_verified",
+  "reproduction": {
+    "mode": "independent_reproduction",
+    "rebuilt_path": ".work/v14_rebuild/data/processed/m06/20261130T023510Z_30171396/ae_provider_calendar_final.csv",
+    "manifest_sha256": "16500cdcd05cb1cd4cac4e8b6b973c5586770696c2cf115f5157b9051a146aef",
+    "rebuilt_sha256": "eeed2395c81feef8740be303ece872dd20e8e70ad2f1752d9c200edcbeed3917",
+    "rebuilt_bytes": 3921984,
+    "manifest_bytes": 3934248,
+    "canonical_content_sha256": "4c7ca0a05a2f7fecaa78057a88fd00f187a28cccd4f3e1974d50e10bec675628",
+    "rows": 12263,
+    "columns": 35,
+    "provider_codes": 223,
+    "windows_equivalent_sha256": "16500cdcd05cb1cd4cac4e8b6b973c5586770696c2cf115f5157b9051a146aef",
+    "status": "content_equivalent_windows_serialisation",
+    "explanation": "Byte difference fully explained by CRLF line terminators and CRLF-checkout hashes in source_sha256; all analytical columns identical."
+  },
+  "column_summary": {
+    "rows_archived": 12263,
+    "rows_rebuilt": 12263,
+    "rows_only_in_archived": 0,
+    "rows_only_in_rebuilt": 0,
+    "columns_compared": 33,
+    "identical_columns": 32,
+    "environment_dependent_columns": [
+      "source_sha256"
+    ],
+    "data_difference_columns": [],
+    "content_identical": true
+  },
+  "archived_canonical_content_sha256": "4c7ca0a05a2f7fecaa78057a88fd00f187a28cccd4f3e1974d50e10bec675628",
+  "rebuilt_canonical_content_sha256": "4c7ca0a05a2f7fecaa78057a88fd00f187a28cccd4f3e1974d50e10bec675628",
+  "recorded_original_environment": {
+    "python_version": "3.12.10",
+    "packages": {
+      "pandas": "2.3.3",
+      "pyarrow": "24.0.0",
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0",
+      "ipykernel": "7.4.0"
+    }
+  },
+  "conclusion": "serialisation_and_provenance_only",
+  "canonical_content_identical": true
+}

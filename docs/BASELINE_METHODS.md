@@ -43,7 +43,7 @@ WAPE is used instead of MAPE because WAPE remains well-defined if genuine zero p
   - Excluded absent targets: **`2`** (`RAP` in `2025-01` and `2025-02` following its `2025-01-01` merger into `RAL`; target stays `<NA>`, never zeroed)
   - Excluded missing baseline inputs: **`0`** (both `type1_origin` and `type1_target_lag_12` are 100% populated; if any input were missing on a future dataset, both baselines would exclude the affected row from the common sample and report it transparently rather than imputing)
   - **Scored common validation population:** **`1,452` observations** across **`121` distinct providers** (`0` reported zero actuals in 2025 validation; genuine zeros are preserved by `compute_regression_metrics`)
-- **Final test set protection:** The 2026 final test partition (`2026-01` – `2026-09`) was **not** accessed, scored, or examined (`test_set_evaluated = False`).
+- **Final test set protection:** The 2026 final test partition (`2026-01` – `2026-09`) was **not** accessed, scored or examined (`test_set_evaluated = False`).
 
 ---
 
@@ -73,7 +73,7 @@ WAPE is used instead of MAPE because WAPE remains well-defined if genuine zero p
 
 ### Analytical Interpretation
 - **Why Latest-Published (`T - 2`) outperforms Seasonal Naive (`T - 12`) overall:** Two documented January 2025 structural level shifts dominate Seasonal Naive's RMSE (`1,377.78` vs. `914.66`): `RAL` (Royal Free London absorbing `RAP` North Middlesex on `2025-01-01`, Seasonal Naive MAE = `7,865.9` vs. Latest-Published `1,936.4`) and `RWD` (United Lincolnshire Type 1/Other step-up in `2025-01`, Seasonal Naive MAE = `6,442.9` vs. Latest-Published `1,142.8`). Because `T - 12` stays anchored to pre-shift 2024 volumes for all 12 months of 2025, its squared errors accumulate heavily, whereas `T - 2` adapts within two months.
-- **Where Seasonal Naive (`T - 12`) outperforms Latest-Published (`T - 2`):** In months with sharp month-length or seasonal transitions — notably **February (`2025-02`: 8.15% vs. 14.11% WAPE)**, **April (`2025-04`: 6.77% vs. 9.06%)**, **March (`2025-03`: 6.36% vs. 6.85%)**, and **October (`2025-10`: 6.73% vs. 7.68%)** — `T - 2` suffers because it ignores calendar-day length (e.g., predicting 28-day February from 31-day December) and autumn/spring seasonality.
+- **Where Seasonal Naive (`T - 12`) outperforms Latest-Published (`T - 2`):** In months with sharp month-length or seasonal transitions - notably **February (`2025-02`: 8.15% vs. 14.11% WAPE)**, **April (`2025-04`: 6.77% vs. 9.06%)**, **March (`2025-03`: 6.36% vs. 6.85%)** and **October (`2025-10`: 6.73% vs. 7.68%)** - `T - 2` suffers because it ignores calendar-day length (e.g., predicting 28-day February from 31-day December) and autumn/spring seasonality.
 - **Implication for Step 8+ supervised models:** Combining recent demand level (`type1_origin`, rolling averages) with calendar length (`target_days_in_month`) and seasonal lags (`type1_target_lag_12`, `target_month_sin/cos`) directly addresses the complementary weaknesses of both baselines.
 
 ---
@@ -96,6 +96,6 @@ Verified directly against `outputs/features/m06_historical_features.csv` and `ou
 
 ## 6. Limitations
 
-- Neither baseline adjusts for calendar days in the target month, multi-month demand trends, or concurrent operational load indicators.
+- Neither baseline adjusts for calendar days in the target month, multi-month demand trends or concurrent operational load indicators.
 - Both baselines are scored on the frozen post-revision M06 snapshot rather than original unrevised historical vintages (as disclosed in [docs/FORECAST_PROTOCOL.md](FORECAST_PROTOCOL.md)).
 - Structural breaks from NHS trust mergers (`RAL` in `2025-01`) and service/coding shifts (`RWD` in `2025-01`) remain inside the primary causal validation cohort by design; post-hoc sensitivity breakdowns on Step 3's `109`-provider sensitivity subset can be contrasted alongside primary metrics during supervised model evaluation.
