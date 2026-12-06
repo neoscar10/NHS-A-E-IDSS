@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "scope": "retrospective_target_year_2026_january_to_september",
+  "source_n17_run": "20261129T215757Z_d1d81aec",
+  "source_n17_metadata_sha256": "591b82f96245cb2d82c8a1b196cda4a6db14880fa6bb956dfdd60740cc472742",
+  "source_n17_decision_sha256": "8630eb805e6afff0a9bebfe61ecac4d910c4ceb571e588fdc6336fce1b04cfdc",
+  "n15_run": "20261129T211836Z_aef3e848",
+  "n15_model_sha256": "8c9564f517818702e0885a364a3a2e126734d6f3713391bfd4b72c94101524b8",
+  "m06_sha256": "16500cdcd05cb1cd4cac4e8b6b973c5586770696c2cf115f5157b9051a146aef",
+  "feature_csv_sha256": "adfd18831c2d6e4151f9739fa387f0496f8438b3cbe0cbadba3314d7fe626d14",
+  "target_start": "2026-01-01",
+  "target_end": "2026-09-01",
+  "horizon_months": 2,
+  "primary_metric": "mae",
+  "common_complete_columns": [
+    "type1_origin",
+    "type1_origin_lag_1",
+    "type1_origin_lag_2",
+    "type1_origin_lag_3",
+    "type1_origin_lag_12",
+    "type1_target_lag_12",
+    "type1_origin_roll_mean_3",
+    "type1_origin_roll_mean_6",
+    "type1_origin_roll_mean_12",
+    "target_month",
+    "target_days_in_month",
+    "target_month_sin",
+    "target_month_cos",
+    "mean_daily_attendance_12m",
+    "attendance_cv_12m",
+    "recent_demand_ratio",
+    "admission_rate_12m",
+    "cluster_variable",
+    "cluster_distance",
+    "cluster_margin",
+    "cluster_outside_envelope",
+    "previous_state_known",
+    "cluster_changed",
+    "elapsed_state_months"
+  ],
+  "clip_nonnegative": true,
+  "model_params": {
+    "learning_rate": 0.05,
+    "max_iter": 200,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "configurations": [
+    {
+      "role": "statistical_benchmark",
+      "experiment": "E01",
+      "model": "latest_published",
+      "features": [
+        "type1_origin"
+      ],
+      "validation_mae": 656.4428374655647
+    },
+    {
+      "role": "supervised_benchmark",
+      "experiment": "E02",
+      "model": "hist_gradient_boosting",
+      "features": [
+        "type1_origin",
+        "type1_origin_lag_1",
+        "type1_origin_lag_2",
+        "type1_origin_lag_3",
+        "type1_origin_lag_12",
+        "type1_target_lag_12",
+        "type1_origin_roll_mean_3",
+        "type1_origin_roll_mean_6",
+        "type1_origin_roll_mean_12",
+        "target_month",
+        "target_days_in_month",
+        "target_month_sin",
+        "target_month_cos"
+      ],
+      "validation_mae": 538.0591684166609
+    },
+    {
+      "role": "raw_feature_control",
+      "experiment": "E03",
+      "model": "hist_gradient_boosting",
+      "features": [
+        "type1_origin",
+        "type1_origin_lag_1",
+        "type1_origin_lag_2",
+        "type1_origin_lag_3",
+        "type1_origin_lag_12",
+        "type1_target_lag_12",
+        "type1_origin_roll_mean_3",
+        "type1_origin_roll_mean_6",
+        "type1_origin_roll_mean_12",
+        "target_month",
+        "target_days_in_month",
+        "target_month_sin",
+        "target_month_cos",
+        "mean_daily_attendance_12m",
+        "attendance_cv_12m",
+        "recent_demand_ratio",
+        "admission_rate_12m"
+      ],
+      "validation_mae": 530.9640958014282
+    },
+    {
+      "role": "selected_hybrid",
+      "experiment": "E05",
+      "model": "hist_gradient_boosting",
+      "features": [
+        "type1_origin",
+        "type1_origin_lag_1",
+        "type1_origin_lag_2",
+        "type1_origin_lag_3",
+        "type1_origin_lag_12",
+        "type1_target_lag_12",
+        "type1_origin_roll_mean_3",
+        "type1_origin_roll_mean_6",
+        "type1_origin_roll_mean_12",
+        "target_month",
+        "target_days_in_month",
+        "target_month_sin",
+        "target_month_cos",
+        "mean_daily_attendance_12m",
+        "attendance_cv_12m",
+        "recent_demand_ratio",
+        "admission_rate_12m",
+        "cluster_variable",
+        "cluster_distance",
+        "cluster_margin",
+        "cluster_outside_envelope"
+      ],
+      "validation_mae": 530.4202179964618
+    }
+  ],
+  "test_policy": "No architecture, feature, threshold or hyperparameter changes based on 2026 errors. Expanding refits may use only published labels through T-2. Report all four configurations; no test-based reselection.",
+  "limitations": [
+    "2026 was examined in earlier forecasting experiments; retrospective evaluation, not a pristine untouched holdout.",
+    "Frozen historical snapshot may contain revised reports; publication lag does not guarantee original data vintages.",
+    "N15/N17 selection used 2025 evidence. Subgroup analyses are descriptive."
+  ]
+}

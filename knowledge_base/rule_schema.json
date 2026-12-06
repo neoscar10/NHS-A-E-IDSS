@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "N21 operational rule catalogue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "status",
+    "rules"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0.0"
+    },
+    "status": {
+      "const": "research_prototype"
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    }
+  },
+  "$defs": {
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "all"
+          ],
+          "properties": {
+            "all": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "any"
+          ],
+          "properties": {
+            "any": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fact",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "fact": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "eq",
+                "gt",
+                "gte",
+                "lt",
+                "lte"
+              ]
+            },
+            "value": {
+              "type": [
+                "boolean",
+                "number",
+                "string"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fact",
+            "operator",
+            "rhs_fact"
+          ],
+          "properties": {
+            "fact": {
+              "type": "string"
+            },
+            "operator": {
+              "enum": [
+                "eq",
+                "gt",
+                "gte",
+                "lt",
+                "lte"
+              ]
+            },
+            "rhs_fact": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "version",
+        "category",
+        "priority",
+        "scope",
+        "conditions",
+        "action",
+        "rationale",
+        "evidence_refs",
+        "limitations",
+        "validation_status",
+        "approval_status"
+      ],
+      "properties": {
+        "rule_id": {
+          "pattern": "^R(0[1-9]|1[0-5])$",
+          "type": "string"
+        },
+        "version": {
+          "const": "1.0.0"
+        },
+        "category": {
+          "enum": [
+            "integrity",
+            "reliability",
+            "profile",
+            "direction",
+            "capacity",
+            "fallback"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "global",
+            "demand",
+            "demand_direction",
+            "profile",
+            "interval",
+            "width",
+            "capacity",
+            "fallback"
+          ]
+        },
+        "conditions": {
+          "$ref": "#/$defs/condition"
+        },
+        "action": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title",
+            "suggested_owner",
+            "human_review_required"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z_]+$"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "suggested_owner": {
+              "type": "string",
+              "minLength": 1
+            },
+            "human_review_required": {
+              "const": true
+            }
+          }
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "validation_status": {
+          "const": "proposed"
+        },
+        "approval_status": {
+          "const": "research_prototype"
+        },
+        "blocks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "all_non_global",
+              "demand_direction",
+              "width",
+              "capacity"
+            ]
+          }
+        },
+        "phase": {
+          "const": "fallback"
+        }
+      }
+    }
+  }
+}

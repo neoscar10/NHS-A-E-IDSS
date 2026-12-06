@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "n18_run": "20261129T222530Z_8b61e0b1",
+  "n18_metadata_sha256": "50fd7b60c0562c58cbe5c4c5b0a15465c87accfd12c364e52da923e83b47a397",
+  "n18_lock_sha256": "9efaa4b288249cfa4aa42abd652de51d107179dc9f696d610fb2f73286d410e4",
+  "n17_metadata_sha256": "591b82f96245cb2d82c8a1b196cda4a6db14880fa6bb956dfdd60740cc472742",
+  "calibration_start": "2025-01-01",
+  "calibration_end": "2025-11-01",
+  "interval_levels": [
+    0.8,
+    0.95
+  ],
+  "interval_method": "pooled absolute residual order statistic; rank ceil((n+1)*level); lower bound truncated at zero",
+  "interval_experiments": [
+    "E01",
+    "E02",
+    "E03",
+    "E05"
+  ],
+  "shap_experiments": [
+    "E02",
+    "E03",
+    "E05"
+  ],
+  "shap_method": "TreeExplainer tree_path_dependent raw output; all matched test rows; validate additivity and archived prediction replay",
+  "replay_atol": 0.000001,
+  "replay_rtol": 1e-8,
+  "diagnostic_policy": "No calibration on 2026 errors, model reselection, threshold optimisation or hyperparameter changes. Fixed retrospective diagnostic only.",
+  "limitations": [
+    "Calibration reuses 2025 model-development residuals, not independent calibration. Serial and provider dependence, selection and distribution shift prevent a formal conformal coverage guarantee.",
+    "Intervals describe uncertainty of a future monthly count, not confidence intervals for mean demand, capacity requirements or clinical risk.",
+    "SHAP explains model output, not causes of A&E demand; correlated predictors may redistribute attribution."
+  ]
+}

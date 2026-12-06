@@ -1,0 +1,1794 @@
+{
+  "version": "1.0.0",
+  "status": "research_prototype",
+  "oracle": "Expected outcomes authored from N21 specification, not N22 execution. Synthetic, not NHS observations or independent expert judgements.",
+  "base_record": {
+    "org_code": "SYNTHETIC",
+    "target_period": "2026-10-01",
+    "origin_period": "2026-08-01",
+    "decision_date": "2026-09-30",
+    "mode": "snapshot",
+    "experiment": "E02",
+    "status": "available",
+    "prediction": 100,
+    "prediction_intervals": [
+      {
+        "nominal_level": 0.8,
+        "lower": 80,
+        "upper": 120
+      },
+      {
+        "nominal_level": 0.95,
+        "lower": 60,
+        "upper": 140
+      }
+    ],
+    "operational_profile": {
+      "cluster_id": 0,
+      "centroid_distance": 1,
+      "development_distance_p95": 3,
+      "outside_development_envelope": false,
+      "previous_state_known": true,
+      "changed_from_previous": false,
+      "elapsed_observed_state_months": 3
+    },
+    "training_context": {
+      "latest_permitted_label": "2026-08-01",
+      "training_max_target": "2026-08-01",
+      "target_observed_in_snapshot": false
+    }
+  },
+  "scenarios": [
+    {
+      "id": "SC01",
+      "description": "Complete stable profile; no optional scenario",
+      "group": "fallback",
+      "record_patch": {},
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R15"
+        ],
+        "actions": [
+          {
+            "action_id": "ROUTINE_MONITORING",
+            "priority": "P3",
+            "rule_ids": [
+              "R15"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC02",
+      "description": "Unverified source despite valid-looking prediction",
+      "group": "integrity",
+      "record_patch": {},
+      "assumptions": {},
+      "adapter": {
+        "verified": false
+      },
+      "expected": {
+        "status": "blocked",
+        "rule_ids": [
+          "R01"
+        ],
+        "actions": [
+          {
+            "action_id": "OBTAIN_VERIFIED_EVIDENCE",
+            "priority": "P0",
+            "rule_ids": [
+              "R01"
+            ]
+          }
+        ],
+        "unresolved_contexts": [
+          "evidence"
+        ],
+        "trace": {
+          "R04": "suppressed",
+          "R06": "suppressed",
+          "R15": "suppressed"
+        },
+        "arithmetic": {}
+      },
+      "conflict_ids": [
+        "CF01"
+      ]
+    },
+    {
+      "id": "SC03",
+      "description": "Invalid reporting origin",
+      "group": "integrity",
+      "record_patch": {
+        "origin_period": "2026-09-01"
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "blocked",
+        "rule_ids": [
+          "R02"
+        ],
+        "actions": [
+          {
+            "action_id": "INVESTIGATE_TIMING",
+            "priority": "P0",
+            "rule_ids": [
+              "R02"
+            ]
+          }
+        ],
+        "unresolved_contexts": [
+          "evidence"
+        ],
+        "trace": {
+          "R09": "suppressed",
+          "R15": "suppressed"
+        },
+        "arithmetic": {}
+      },
+      "conflict_ids": [
+        "CF01"
+      ]
+    },
+    {
+      "id": "SC04",
+      "description": "Both guards fail",
+      "group": "integrity",
+      "record_patch": {
+        "decision_date": "2026-09-01"
+      },
+      "assumptions": {
+        "capacity_review_requested": true,
+        "assumed_capacity": 0,
+        "capacity_comparable": true
+      },
+      "adapter": {
+        "verified": false
+      },
+      "expected": {
+        "status": "blocked",
+        "rule_ids": [
+          "R01",
+          "R02"
+        ],
+        "actions": [
+          {
+            "action_id": "OBTAIN_VERIFIED_EVIDENCE",
+            "priority": "P0",
+            "rule_ids": [
+              "R01"
+            ]
+          },
+          {
+            "action_id": "INVESTIGATE_TIMING",
+            "priority": "P0",
+            "rule_ids": [
+              "R02"
+            ]
+          }
+        ],
+        "unresolved_contexts": [
+          "evidence"
+        ],
+        "trace": {
+          "R11": "suppressed",
+          "R15": "suppressed"
+        },
+        "arithmetic": {}
+      },
+      "conflict_ids": [
+        "CF01"
+      ]
+    },
+    {
+      "id": "SC05",
+      "description": "Training beyond publication cutoff",
+      "group": "integrity",
+      "record_patch": {
+        "training_context": {
+          "training_max_target": "2026-09-01"
+        }
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "blocked",
+        "rule_ids": [
+          "R02"
+        ],
+        "actions": [
+          {
+            "action_id": "INVESTIGATE_TIMING",
+            "priority": "P0",
+            "rule_ids": [
+              "R02"
+            ]
+          }
+        ],
+        "unresolved_contexts": [
+          "evidence"
+        ],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC06",
+      "description": "Unavailable target forecast",
+      "group": "integrity",
+      "record_patch": {
+        "status": "unavailable"
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "blocked",
+        "rule_ids": [
+          "R01"
+        ],
+        "actions": [
+          {
+            "action_id": "OBTAIN_VERIFIED_EVIDENCE",
+            "priority": "P0",
+            "rule_ids": [
+              "R01"
+            ]
+          }
+        ],
+        "unresolved_contexts": [
+          "evidence"
+        ],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC07",
+      "description": "Missing reference, valid low capacity",
+      "group": "missing",
+      "record_patch": {},
+      "assumptions": {
+        "demand_review_requested": true,
+        "capacity_review_requested": true,
+        "assumed_capacity": 50,
+        "capacity_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [
+          "R03",
+          "R11"
+        ],
+        "actions": [
+          {
+            "action_id": "OBTAIN_REFERENCE",
+            "priority": "P1",
+            "rule_ids": [
+              "R03"
+            ]
+          },
+          {
+            "action_id": "PRIORITISE_CAPACITY_REVIEW",
+            "priority": "P1",
+            "rule_ids": [
+              "R11"
+            ]
+          }
+        ],
+        "unresolved_contexts": [
+          "demand"
+        ],
+        "trace": {
+          "R09": "suppressed",
+          "R10": "suppressed"
+        },
+        "arithmetic": {}
+      },
+      "conflict_ids": [
+        "CF02"
+      ]
+    },
+    {
+      "id": "SC08",
+      "description": "Zero reference is undefined",
+      "group": "missing",
+      "record_patch": {},
+      "assumptions": {
+        "demand_review_requested": true,
+        "historical_reference": 0,
+        "reference_comparable": true,
+        "demand_tolerance_pct": 5
+      },
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [
+          "R03"
+        ],
+        "actions": [
+          {
+            "action_id": "OBTAIN_REFERENCE",
+            "priority": "P1",
+            "rule_ids": [
+              "R03"
+            ]
+          }
+        ],
+        "unresolved_contexts": [
+          "demand"
+        ],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC09",
+      "description": "Incomparable reference",
+      "group": "missing",
+      "record_patch": {},
+      "assumptions": {
+        "demand_review_requested": true,
+        "historical_reference": 100,
+        "reference_comparable": false,
+        "demand_tolerance_pct": 5
+      },
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [
+          "R03"
+        ],
+        "actions": [
+          {
+            "action_id": "OBTAIN_REFERENCE",
+            "priority": "P1",
+            "rule_ids": [
+              "R03"
+            ]
+          }
+        ],
+        "unresolved_contexts": [
+          "demand"
+        ],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC10",
+      "description": "Stable profile outside distance envelope",
+      "group": "profile",
+      "record_patch": {
+        "operational_profile": {
+          "centroid_distance": 4,
+          "outside_development_envelope": true
+        }
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R04"
+        ],
+        "actions": [
+          {
+            "action_id": "REVIEW_FORECAST_RELIABILITY",
+            "priority": "P1",
+            "rule_ids": [
+              "R04"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": [
+        "CF05",
+        "CF08"
+      ]
+    },
+    {
+      "id": "SC11",
+      "description": "Width exceeds supplied tolerance",
+      "group": "width",
+      "record_patch": {},
+      "assumptions": {
+        "width_review_requested": true,
+        "width_tolerance_pct": 39
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R05"
+        ],
+        "actions": [
+          {
+            "action_id": "CONSIDER_CONTINGENCY",
+            "priority": "P2",
+            "rule_ids": [
+              "R05"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {
+          "width": {
+            "relative_width_pct": 40,
+            "tolerance_pct": 39
+          }
+        }
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC12",
+      "description": "Width exactly at tolerance",
+      "group": "width",
+      "record_patch": {},
+      "assumptions": {
+        "width_review_requested": true,
+        "width_tolerance_pct": 40
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R15"
+        ],
+        "actions": [
+          {
+            "action_id": "ROUTINE_MONITORING",
+            "priority": "P3",
+            "rule_ids": [
+              "R15"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC13",
+      "description": "Invalid interval, valid independent direction",
+      "group": "integrity",
+      "record_patch": {
+        "prediction_intervals": []
+      },
+      "assumptions": {
+        "demand_review_requested": true,
+        "historical_reference": 80,
+        "reference_comparable": true,
+        "demand_tolerance_pct": 5,
+        "capacity_review_requested": true,
+        "assumed_capacity": 50,
+        "capacity_comparable": true,
+        "width_review_requested": true,
+        "width_tolerance_pct": 10
+      },
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [
+          "R06",
+          "R09"
+        ],
+        "actions": [
+          {
+            "action_id": "WITHHOLD_INTERVAL_ADVICE",
+            "priority": "P0",
+            "rule_ids": [
+              "R06"
+            ]
+          },
+          {
+            "action_id": "REVIEW_CAPACITY_ASSUMPTIONS",
+            "priority": "P2",
+            "rule_ids": [
+              "R09"
+            ]
+          }
+        ],
+        "unresolved_contexts": [
+          "width",
+          "capacity",
+          "interval"
+        ],
+        "trace": {
+          "R05": "suppressed",
+          "R11": "suppressed"
+        },
+        "arithmetic": {}
+      },
+      "conflict_ids": [
+        "CF03"
+      ]
+    },
+    {
+      "id": "SC14",
+      "description": "Higher variability, no other request",
+      "group": "profile",
+      "record_patch": {
+        "operational_profile": {
+          "cluster_id": 1
+        }
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R07"
+        ],
+        "actions": [
+          {
+            "action_id": "CONSIDER_CONTINGENCY",
+            "priority": "P2",
+            "rule_ids": [
+              "R07"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC15",
+      "description": "Confirmed adjacent transition",
+      "group": "profile",
+      "record_patch": {
+        "operational_profile": {
+          "changed_from_previous": true
+        }
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R08"
+        ],
+        "actions": [
+          {
+            "action_id": "INVESTIGATE_PROFILE_CHANGE",
+            "priority": "P1",
+            "rule_ids": [
+              "R08"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC16",
+      "description": "Increase beyond tolerance",
+      "group": "direction",
+      "record_patch": {
+        "prediction": 110
+      },
+      "assumptions": {
+        "demand_review_requested": true,
+        "historical_reference": 100,
+        "reference_comparable": true,
+        "demand_tolerance_pct": 5
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R09"
+        ],
+        "actions": [
+          {
+            "action_id": "REVIEW_CAPACITY_ASSUMPTIONS",
+            "priority": "P2",
+            "rule_ids": [
+              "R09"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {
+          "demand": {
+            "point_change_pct": 10
+          }
+        }
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC17",
+      "description": "Decrease beyond tolerance",
+      "group": "direction",
+      "record_patch": {
+        "prediction": 90
+      },
+      "assumptions": {
+        "demand_review_requested": true,
+        "historical_reference": 100,
+        "reference_comparable": true,
+        "demand_tolerance_pct": 5
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R10"
+        ],
+        "actions": [
+          {
+            "action_id": "REVIEW_DOWNWARD_ASSUMPTIONS",
+            "priority": "P2",
+            "rule_ids": [
+              "R10"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {
+          "demand": {
+            "point_change_pct": -10
+          }
+        }
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC18",
+      "description": "Exactly positive tolerance",
+      "group": "direction",
+      "record_patch": {
+        "prediction": 105
+      },
+      "assumptions": {
+        "demand_review_requested": true,
+        "historical_reference": 100,
+        "reference_comparable": true,
+        "demand_tolerance_pct": 5
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R15"
+        ],
+        "actions": [
+          {
+            "action_id": "ROUTINE_MONITORING",
+            "priority": "P3",
+            "rule_ids": [
+              "R15"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC19",
+      "description": "Exactly negative tolerance",
+      "group": "direction",
+      "record_patch": {
+        "prediction": 95
+      },
+      "assumptions": {
+        "demand_review_requested": true,
+        "historical_reference": 100,
+        "reference_comparable": true,
+        "demand_tolerance_pct": 5
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R15"
+        ],
+        "actions": [
+          {
+            "action_id": "ROUTINE_MONITORING",
+            "priority": "P3",
+            "rule_ids": [
+              "R15"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC20",
+      "description": "Capacity below lower bound",
+      "group": "capacity",
+      "record_patch": {},
+      "assumptions": {
+        "capacity_review_requested": true,
+        "assumed_capacity": 79,
+        "capacity_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R11"
+        ],
+        "actions": [
+          {
+            "action_id": "PRIORITISE_CAPACITY_REVIEW",
+            "priority": "P1",
+            "rule_ids": [
+              "R11"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {
+          "capacity": {
+            "forecast_minus_assumption": 21,
+            "lower_minus_assumption": 1,
+            "upper_minus_assumption": 41
+          }
+        }
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC21",
+      "description": "Capacity equals lower bound",
+      "group": "capacity",
+      "record_patch": {},
+      "assumptions": {
+        "capacity_review_requested": true,
+        "assumed_capacity": 80,
+        "capacity_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R12"
+        ],
+        "actions": [
+          {
+            "action_id": "REVIEW_CAPACITY_AND_CONTINGENCY",
+            "priority": "P2",
+            "rule_ids": [
+              "R12"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC22",
+      "description": "Capacity just below point forecast",
+      "group": "capacity",
+      "record_patch": {},
+      "assumptions": {
+        "capacity_review_requested": true,
+        "assumed_capacity": 99.99,
+        "capacity_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R12"
+        ],
+        "actions": [
+          {
+            "action_id": "REVIEW_CAPACITY_AND_CONTINGENCY",
+            "priority": "P2",
+            "rule_ids": [
+              "R12"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC23",
+      "description": "Capacity equals point forecast",
+      "group": "capacity",
+      "record_patch": {},
+      "assumptions": {
+        "capacity_review_requested": true,
+        "assumed_capacity": 100,
+        "capacity_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R13"
+        ],
+        "actions": [
+          {
+            "action_id": "CONSIDER_CONTINGENCY",
+            "priority": "P2",
+            "rule_ids": [
+              "R13"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC24",
+      "description": "Capacity just below upper bound",
+      "group": "capacity",
+      "record_patch": {},
+      "assumptions": {
+        "capacity_review_requested": true,
+        "assumed_capacity": 119.99,
+        "capacity_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R13"
+        ],
+        "actions": [
+          {
+            "action_id": "CONSIDER_CONTINGENCY",
+            "priority": "P2",
+            "rule_ids": [
+              "R13"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC25",
+      "description": "Capacity equals upper bound",
+      "group": "capacity",
+      "record_patch": {},
+      "assumptions": {
+        "capacity_review_requested": true,
+        "assumed_capacity": 120,
+        "capacity_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R14"
+        ],
+        "actions": [
+          {
+            "action_id": "RECORD_SCENARIO_ALIGNMENT",
+            "priority": "P3",
+            "rule_ids": [
+              "R14"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC26",
+      "description": "Capacity above upper bound",
+      "group": "capacity",
+      "record_patch": {},
+      "assumptions": {
+        "capacity_review_requested": true,
+        "assumed_capacity": 150,
+        "capacity_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R14"
+        ],
+        "actions": [
+          {
+            "action_id": "RECORD_SCENARIO_ALIGNMENT",
+            "priority": "P3",
+            "rule_ids": [
+              "R14"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC27",
+      "description": "Degenerate interval, equal capacity",
+      "group": "capacity",
+      "record_patch": {
+        "prediction_intervals": [
+          {
+            "nominal_level": 0.8,
+            "lower": 100,
+            "upper": 100
+          }
+        ]
+      },
+      "assumptions": {
+        "capacity_review_requested": true,
+        "assumed_capacity": 100,
+        "capacity_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R14"
+        ],
+        "actions": [
+          {
+            "action_id": "RECORD_SCENARIO_ALIGNMENT",
+            "priority": "P3",
+            "rule_ids": [
+              "R14"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC28",
+      "description": "Decreasing forecast but low capacity",
+      "group": "conflict",
+      "record_patch": {},
+      "assumptions": {
+        "demand_review_requested": true,
+        "historical_reference": 125,
+        "reference_comparable": true,
+        "demand_tolerance_pct": 5,
+        "capacity_review_requested": true,
+        "assumed_capacity": 50,
+        "capacity_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R11",
+          "R10"
+        ],
+        "actions": [
+          {
+            "action_id": "PRIORITISE_CAPACITY_REVIEW",
+            "priority": "P1",
+            "rule_ids": [
+              "R11"
+            ]
+          },
+          {
+            "action_id": "REVIEW_DOWNWARD_ASSUMPTIONS",
+            "priority": "P2",
+            "rule_ids": [
+              "R10"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": [
+        "CF04"
+      ]
+    },
+    {
+      "id": "SC29",
+      "description": "Higher variability and capacity alignment",
+      "group": "conflict",
+      "record_patch": {
+        "operational_profile": {
+          "cluster_id": 1
+        }
+      },
+      "assumptions": {
+        "capacity_review_requested": true,
+        "assumed_capacity": 150,
+        "capacity_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R07",
+          "R14"
+        ],
+        "actions": [
+          {
+            "action_id": "CONSIDER_CONTINGENCY",
+            "priority": "P2",
+            "rule_ids": [
+              "R07"
+            ]
+          },
+          {
+            "action_id": "RECORD_SCENARIO_ALIGNMENT",
+            "priority": "P3",
+            "rule_ids": [
+              "R14"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": [
+        "CF06"
+      ]
+    },
+    {
+      "id": "SC30",
+      "description": "Three contingency rules consolidate",
+      "group": "conflict",
+      "record_patch": {
+        "operational_profile": {
+          "cluster_id": 1,
+          "centroid_distance": 4,
+          "outside_development_envelope": true,
+          "changed_from_previous": true
+        }
+      },
+      "assumptions": {
+        "width_review_requested": true,
+        "width_tolerance_pct": 20,
+        "capacity_review_requested": true,
+        "assumed_capacity": 110,
+        "capacity_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R04",
+          "R08",
+          "R05",
+          "R07",
+          "R13"
+        ],
+        "actions": [
+          {
+            "action_id": "REVIEW_FORECAST_RELIABILITY",
+            "priority": "P1",
+            "rule_ids": [
+              "R04"
+            ]
+          },
+          {
+            "action_id": "INVESTIGATE_PROFILE_CHANGE",
+            "priority": "P1",
+            "rule_ids": [
+              "R08"
+            ]
+          },
+          {
+            "action_id": "CONSIDER_CONTINGENCY",
+            "priority": "P2",
+            "rule_ids": [
+              "R05",
+              "R07",
+              "R13"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {
+          "R15": "suppressed"
+        },
+        "arithmetic": {}
+      },
+      "conflict_ids": [
+        "CF07",
+        "CF08"
+      ]
+    },
+    {
+      "id": "SC31",
+      "description": "Gap before current profile",
+      "group": "missing",
+      "record_patch": {
+        "operational_profile": {
+          "previous_state_known": false,
+          "changed_from_previous": true
+        }
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [],
+        "actions": [],
+        "unresolved_contexts": [
+          "transition"
+        ],
+        "trace": {
+          "R08": "false",
+          "R15": "suppressed"
+        },
+        "arithmetic": {}
+      },
+      "conflict_ids": [
+        "CF09"
+      ]
+    },
+    {
+      "id": "SC32",
+      "description": "Capacity requested but absent",
+      "group": "missing",
+      "record_patch": {},
+      "assumptions": {
+        "capacity_review_requested": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [],
+        "actions": [],
+        "unresolved_contexts": [
+          "capacity"
+        ],
+        "trace": {
+          "R15": "suppressed"
+        },
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC33",
+      "description": "Width requested without tolerance",
+      "group": "missing",
+      "record_patch": {},
+      "assumptions": {
+        "width_review_requested": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [],
+        "actions": [],
+        "unresolved_contexts": [
+          "width"
+        ],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC34",
+      "description": "Demand reference provided without tolerance",
+      "group": "missing",
+      "record_patch": {},
+      "assumptions": {
+        "demand_review_requested": true,
+        "historical_reference": 100,
+        "reference_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [],
+        "actions": [],
+        "unresolved_contexts": [
+          "demand"
+        ],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC35",
+      "description": "Inconsistent envelope indicator",
+      "group": "missing",
+      "record_patch": {
+        "operational_profile": {
+          "outside_development_envelope": true
+        }
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [],
+        "actions": [],
+        "unresolved_contexts": [
+          "profile"
+        ],
+        "trace": {
+          "R04": "unknown"
+        },
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC36",
+      "description": "Zero forecast, width undefined; zero capacity at lower bound",
+      "group": "capacity",
+      "record_patch": {
+        "prediction": 0,
+        "prediction_intervals": [
+          {
+            "nominal_level": 0.8,
+            "lower": 0,
+            "upper": 20
+          }
+        ]
+      },
+      "assumptions": {
+        "width_review_requested": true,
+        "width_tolerance_pct": 10,
+        "capacity_review_requested": true,
+        "assumed_capacity": 0,
+        "capacity_comparable": true
+      },
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [
+          "R13"
+        ],
+        "actions": [
+          {
+            "action_id": "CONSIDER_CONTINGENCY",
+            "priority": "P2",
+            "rule_ids": [
+              "R13"
+            ]
+          }
+        ],
+        "unresolved_contexts": [
+          "width"
+        ],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC37",
+      "description": "95% interval changes capacity classification",
+      "group": "capacity",
+      "record_patch": {},
+      "assumptions": {
+        "capacity_review_requested": true,
+        "assumed_capacity": 130,
+        "capacity_comparable": true,
+        "selected_level": 0.95
+      },
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R13"
+        ],
+        "actions": [
+          {
+            "action_id": "CONSIDER_CONTINGENCY",
+            "priority": "P2",
+            "rule_ids": [
+              "R13"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC38",
+      "description": "Observed outcome is present but irrelevant",
+      "group": "integrity",
+      "record_patch": {
+        "retrospective_outcome": {
+          "observed": 99999
+        }
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R15"
+        ],
+        "actions": [
+          {
+            "action_id": "ROUTINE_MONITORING",
+            "priority": "P3",
+            "rule_ids": [
+              "R15"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC39",
+      "description": "Duplicate selected interval invalidates context",
+      "group": "integrity",
+      "record_patch": {
+        "prediction_intervals": [
+          {
+            "nominal_level": 0.8,
+            "lower": 80,
+            "upper": 120
+          },
+          {
+            "nominal_level": 0.8,
+            "lower": 79,
+            "upper": 121
+          }
+        ]
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [
+          "R06"
+        ],
+        "actions": [
+          {
+            "action_id": "WITHHOLD_INTERVAL_ADVICE",
+            "priority": "P0",
+            "rule_ids": [
+              "R06"
+            ]
+          }
+        ],
+        "unresolved_contexts": [
+          "interval"
+        ],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC40",
+      "description": "Unknown cluster and envelope",
+      "group": "missing",
+      "record_patch": {
+        "operational_profile": {
+          "cluster_id": null
+        }
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [],
+        "actions": [],
+        "unresolved_contexts": [
+          "profile",
+          "transition"
+        ],
+        "trace": {
+          "R04": "unknown",
+          "R07": "unknown"
+        },
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC41",
+      "description": "Distance equals frozen threshold",
+      "group": "profile",
+      "record_patch": {
+        "operational_profile": {
+          "centroid_distance": 3,
+          "outside_development_envelope": false
+        }
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R15"
+        ],
+        "actions": [
+          {
+            "action_id": "ROUTINE_MONITORING",
+            "priority": "P3",
+            "rule_ids": [
+              "R15"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC42",
+      "description": "Capacity supplied but not comparable",
+      "group": "missing",
+      "record_patch": {},
+      "assumptions": {
+        "capacity_review_requested": true,
+        "assumed_capacity": 50,
+        "capacity_comparable": false
+      },
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [],
+        "actions": [],
+        "unresolved_contexts": [
+          "capacity"
+        ],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC43",
+      "description": "Adjacent archived profile transition",
+      "group": "profile",
+      "record_patch": {
+        "mode": "retrospective",
+        "target_period": "2026-02-01",
+        "origin_period": "2025-12-01",
+        "decision_date": "2026-01-31"
+      },
+      "assumptions": {},
+      "adapter": {
+        "archived_previous": 1,
+        "archived_cutoff_verified": true
+      },
+      "expected": {
+        "status": "advisory",
+        "rule_ids": [
+          "R08"
+        ],
+        "actions": [
+          {
+            "action_id": "INVESTIGATE_PROFILE_CHANGE",
+            "priority": "P1",
+            "rule_ids": [
+              "R08"
+            ]
+          }
+        ],
+        "unresolved_contexts": [],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC44",
+      "description": "Archived preceding observation absent",
+      "group": "missing",
+      "record_patch": {
+        "mode": "retrospective",
+        "target_period": "2026-02-01",
+        "origin_period": "2025-12-01",
+        "decision_date": "2026-01-31"
+      },
+      "assumptions": {},
+      "adapter": {
+        "archived_cutoff_verified": true
+      },
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [],
+        "actions": [],
+        "unresolved_contexts": [
+          "transition"
+        ],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": [
+        "CF09"
+      ]
+    },
+    {
+      "id": "SC45",
+      "description": "Archived timing unverified",
+      "group": "integrity",
+      "record_patch": {
+        "mode": "retrospective",
+        "target_period": "2026-02-01",
+        "origin_period": "2025-12-01",
+        "decision_date": "2026-01-31"
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "blocked",
+        "rule_ids": [
+          "R02"
+        ],
+        "actions": [
+          {
+            "action_id": "INVESTIGATE_TIMING",
+            "priority": "P0",
+            "rule_ids": [
+              "R02"
+            ]
+          }
+        ],
+        "unresolved_contexts": [
+          "evidence"
+        ],
+        "trace": {},
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    },
+    {
+      "id": "SC46",
+      "description": "Missing previous-state value is unknown",
+      "group": "missing",
+      "record_patch": {
+        "operational_profile": {
+          "previous_state_known": null,
+          "changed_from_previous": null
+        }
+      },
+      "assumptions": {},
+      "adapter": {},
+      "expected": {
+        "status": "review_incomplete",
+        "rule_ids": [],
+        "actions": [],
+        "unresolved_contexts": [
+          "transition"
+        ],
+        "trace": {
+          "R08": "unknown",
+          "R15": "suppressed"
+        },
+        "arithmetic": {}
+      },
+      "conflict_ids": []
+    }
+  ],
+  "comparison": {
+    "id": "SC47",
+    "conflict_id": "CF10",
+    "selected": "E05",
+    "predictions": {
+      "E01": 90,
+      "E02": 100,
+      "E03": 105,
+      "E05": 110
+    },
+    "assumptions": {
+      "capacity_review_requested": true,
+      "assumed_capacity": 100,
+      "capacity_comparable": true
+    },
+    "expected_rules": {
+      "E01": [
+        "R13"
+      ],
+      "E02": [
+        "R13"
+      ],
+      "E03": [
+        "R12"
+      ],
+      "E05": [
+        "R12"
+      ]
+    },
+    "expected_selected": "E05"
+  },
+  "sensitivity": {
+    "capacity": {
+      "levels": [
+        0.8,
+        0.95
+      ],
+      "assumptions": [
+        0,
+        59,
+        60,
+        79,
+        80,
+        99,
+        100,
+        119,
+        120,
+        139,
+        140,
+        160
+      ],
+      "expected": {
+        ".8": [
+          "R11",
+          "R11",
+          "R11",
+          "R11",
+          "R12",
+          "R12",
+          "R13",
+          "R13",
+          "R14",
+          "R14",
+          "R14",
+          "R14"
+        ],
+        ".95": [
+          "R11",
+          "R11",
+          "R12",
+          "R12",
+          "R12",
+          "R12",
+          "R13",
+          "R13",
+          "R13",
+          "R13",
+          "R14",
+          "R14"
+        ]
+      }
+    },
+    "demand": {
+      "predictions": [
+        90,
+        95,
+        100,
+        105,
+        110
+      ],
+      "tolerances": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "expected": [
+        [
+          "R10",
+          "R10",
+          "R15",
+          "R09",
+          "R09"
+        ],
+        [
+          "R10",
+          "R15",
+          "R15",
+          "R15",
+          "R09"
+        ],
+        [
+          "R15",
+          "R15",
+          "R15",
+          "R15",
+          "R15"
+        ],
+        [
+          "R15",
+          "R15",
+          "R15",
+          "R15",
+          "R15"
+        ]
+      ]
+    },
+    "width": {
+      "tolerances": [
+        0,
+        39,
+        40,
+        41,
+        79,
+        80,
+        81
+      ],
+      "expected": {
+        ".8": [
+          "R05",
+          "R05",
+          "R15",
+          "R15",
+          "R15",
+          "R15",
+          "R15"
+        ],
+        ".95": [
+          "R05",
+          "R05",
+          "R05",
+          "R05",
+          "R05",
+          "R15",
+          "R15"
+        ]
+      }
+    }
+  },
+  "acceptance": {
+    "scenario_exact_match": 1,
+    "rule_coverage": 1,
+    "conflict_coverage": 1,
+    "sensitivity_agreement": 1,
+    "trace_completeness": 1,
+    "determinism": 1
+  }
+}

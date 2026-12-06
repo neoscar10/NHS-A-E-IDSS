@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "created_utc": "2026-12-05T16:58:24+00:00",
+  "experiment": "N32 publication-aware hyperparameter optimisation (Ridge, Random Forest, HGB)",
+  "label": "Stage A: 2024 tuning folds. Stage B: 2025 assessment, out of sample for tuning, not independent validation.",
+  "sources": {
+    "stage_a_run": {
+      "folder": "outputs/models/hyperparameter_optimisation/20261205T015342Z_ef7052c9",
+      "metadata_sha256": "3822d640b0fd95779e8d61557824ec0212b63f2f2b1d0ad574812ab9821d0859",
+      "fits": 1728
+    },
+    "stage_a_review": {
+      "folder": "outputs/models/hyperparameter_optimisation/stage_a_review/20261205T015342Z_ef7052c9_review",
+      "files": {
+        "INCIDENTS_AND_REVIEW.md": "1d9b7b86339db77077f4a7d0cce43834ab0aa7a85099bee6bb2ea0851237672c",
+        "n32_stage_a_review.py": "90f8473812f19a1734a1b72f1b2cc231fd247a208e9aefa2b461fe2b9f1be489",
+        "n32_stage_a_review_output.txt": "8806cf4f58e3c70eb1df49f6fbb9be8ef0331ee2ec8bc288b0e19182ad21bdec"
+      }
+    },
+    "stage_b_run": {
+      "folder": "outputs/models/hyperparameter_optimisation/stage_b/20261205T160023Z_961f388c",
+      "metadata_sha256": "b88d1b3a7d2a10404d37b1d8069cec40589a16a82130068ac6cd3f094d7d3786",
+      "candidate_register_sha256": "f2fb6c9765b19950077e04eaabeab574a3b455adbe32878b9965526dbf215df2",
+      "reproduction_gate_sha256": "6ff924b46ad9f9e165802100ed5e47e5477aeefa18b500adb8887a3baf2d4e88",
+      "reproduction_gate_passed": true,
+      "fits": 648
+    },
+    "stopped_stage_b_run": {
+      "folder": "outputs/models/hyperparameter_optimisation/stage_b/20261205T154856Z_3d17d8d4",
+      "reason": "N17 reproduction gate failed on last-digit CSV parsing differences; no candidate was fitted.",
+      "files": {
+        "candidate_register.json": "f2fb6c9765b19950077e04eaabeab574a3b455adbe32878b9965526dbf215df2",
+        "GATE_FAILURE_NOTE.md": "114e268a91d27dbf23205c286d8fcdad92ea202dd1c967a15c1f01d31290ce80",
+        "register_freeze.json": "3d211bb19602d79b47655f5ef2bd1f9f2a3dd084cb24dbec37f5e380842d6766",
+        "reproduction_gate.json": "63a08f6876ed7f040dad7dfde1a710425ebd061496a5fdb9d48d92c3ac6d68c0"
+      }
+    }
+  },
+  "assessment_windows": {
+    "primary": "2025-01 to 2025-12 (selections on 2024-01 to 2024-11)",
+    "secondary": "2025-02 to 2025-12 (selections that used December 2024)"
+  },
+  "strategy_labels": {
+    "fixed control": "Original fixed configuration from notebooks 09 to 18.",
+    "pre-declared one-SE selection": "Pre-declared before stage A: simplest configuration within one unpaired standard error of the best.",
+    "paired-difference selection": "Post-hoc, developed after examining stage A: simplest configuration within one standard error of paired monthly differences from the best.",
+    "lowest stage A MAE": "Post-hoc, developed after examining stage A: lowest pooled stage A MAE.",
+    "statistical benchmark": "Parameter-free reference (E01 latest published month, E01c calendar-adjusted three-month mean)."
+  },
+  "limitations": [
+    "2024 tuning folds were used earlier as training data, and the unsupervised development fit ran to September 2024.",
+    "Stage B is out of sample for tuning but not independent validation: 2025 informed earlier model and benchmark decisions.",
+    "Percentage changes are point estimates. Confidence intervals are for absolute MAE differences in attendances.",
+    "Intervals come from a provider-block bootstrap with months held fixed. They ignore shocks shared by all providers in a month and are likely too narrow.",
+    "Many comparisons were made, so a single interval excluding zero is weak evidence on its own.",
+    "Post-hoc strategies were chosen after seeing stage A and are hypotheses for future testing.",
+    "The frozen stage B seed_summary.csv and monthly figures cover January to December 2025 for every candidate. They are not used here for the four candidates selected with December 2024 outcomes.",
+    "Inner training sets in 2024 (1,103 to 2,323 rows) are smaller than the 2025 folds (2,567 to 3,899 rows)."
+  ],
+  "files": {
+    "stage_a_selections.csv": {
+      "sha256": "a9882d6b350081383047cd21ce1900c8978a4f65669c04c150145ca65211be49"
+    },
+    "stage_b_metrics.csv": {
+      "sha256": "3d9b4e6a462d0fe3288cbb88ae69acfa341511365d8f5252a573ec4f42086cf0"
+    },
+    "stage_b_paired_comparisons.csv": {
+      "sha256": "7fbdd4fd362141923348d7c0f2d9f8a2ff2728d870623add1d9ca9b656faf87a"
+    },
+    "stage_b_generalisation.csv": {
+      "sha256": "86c82ae591b926573b34a9184fe6286a676a8f1b8c3ea4e3931028065e666e70"
+    },
+    "stage_b_seed_sensitivity.csv": {
+      "sha256": "ad50f89ff7efe143ecdbc8a7c0a8c3167445d06b4a5b8b06bbc1533f9f2e23f8"
+    },
+    "stage_b_monthly_mae.csv": {
+      "sha256": "83a74c50428d030c6d1076b5954f393656f65eabcfca843618636450864aa766"
+    }
+  }
+}

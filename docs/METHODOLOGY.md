@@ -23,16 +23,16 @@ The recorded run retained 11,392 provider records and 57 separate national total
 
 ## Candidate population
 
-An origin is provisionally eligible when a provider has a reported observation, 12 consecutive observed months ending at that origin, and at least one positive Type 1 observation within the window. The rule supports seasonal forecasting and is not an NHS service designation. The recorded September 2026 cohort contains 120 candidates among 191 reporting providers. A candidate origin is not necessarily an evaluable forecast pair.
+An origin is provisionally eligible when a provider has a reported observation, 12 consecutive observed months ending at that origin and at least one positive Type 1 observation within the window. The rule supports seasonal forecasting and is not an NHS service designation. The recorded September 2026 cohort contains 120 candidates among 191 reporting providers. A candidate origin is not necessarily an evaluable forecast pair.
 
 ## Limitations and modelling implications
 
 - A missing calendar observation is not zero activity or evidence of service closure.
 - Provider code continuity and name changes do not establish historical service equivalence. Review reorganisations before modelling.
-- The M03 demand-change screen requires at least 2,000 absolute and 100% relative change from a positive preceding month. It is an exploratory heuristic, misses zero-to-positive transitions and changes across gaps, and is not a comprehensive outlier test.
+- The M03 demand-change screen requires at least 2,000 absolute and 100% relative change from a positive preceding month. It is an exploratory heuristic, misses zero-to-positive transitions and changes across gaps and is not a comprehensive outlier test.
 - Candidate eligibility must use information available at the forecast origin. Historical descriptive classifications must not define earlier cohorts using future information.
 - Publication delays and revisions may affect historical information availability. Align forecasts, features and targets to publication-aware origins and use chronological validation. Do not use target-month measures, provenance fields or national totals as provider predictors.
-- No imputation, outlier removal, feature scaling or model performance assessment has been performed.
+- The preparation stages M01 to M06 perform no imputation, outlier removal or feature scaling. Model evaluation starts in notebook 08.
 
 ## Evidence and reproduction
 

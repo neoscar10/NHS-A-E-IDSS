@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "created_utc": "2026-12-05T01:27:21+00:00",
+  "purpose": "Aggregate copies of archived results so the team guide figures can be checked without the full archive.",
+  "method": "Byte-for-byte copies of fingerprint-verified archive tables; headline_mae.csv is a selection of those values.",
+  "labels": {
+    "2025 validation": "Used for model selection in N17 and design decisions in N27.",
+    "exploratory retrospective, post-selection": "2026 informed earlier decisions (E01c, the E02 default and the residual design). Not an independent test.",
+    "hypothetical utilities": "Illustrative preferences, not measured costs or effects."
+  },
+  "sources": {
+    "N17": {
+      "folder": "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec",
+      "metadata_file": "hybrid_metadata.json",
+      "metadata_sha256": "591b82f96245cb2d82c8a1b196cda4a6db14880fa6bb956dfdd60740cc472742"
+    },
+    "N27_validation": {
+      "folder": "outputs/models/residual_neural_forecasting/20261203T224418Z_00e0017e",
+      "metadata_file": "metadata.json",
+      "metadata_sha256": "8670e01905866a12c7b74c8cde11c4ffdcf9c6a5209fb4a903c45c78de1e65f0"
+    },
+    "N27_retrospective": {
+      "folder": "outputs/models/residual_neural_forecasting/20261203T235252Z_a7867899",
+      "metadata_file": "metadata.json",
+      "metadata_sha256": "a9511962f7a3503c93feb2f142e8ad4b2a526f2859ff3086a31c67de82769582"
+    },
+    "N28": {
+      "folder": "outputs/models/neural_retrospective_comparison/20261203T235252Z_a7867899",
+      "metadata_file": "metadata.json",
+      "metadata_sha256": "a40eafaa342dff7be693d64bff1193433482eb09561054d7bb0f7d28e0445eb2"
+    },
+    "N30": {
+      "folder": "outputs/models/expected_utility/20261204T005509Z_b1bd1919",
+      "metadata_file": "metadata.json",
+      "metadata_sha256": "ac5d3cd17e6d5a06d18044f44d26b38dca8d109091cc87d0f65db9704c4babf5"
+    },
+    "N31": {
+      "folder": "outputs/models/decision_probability/20261204T005412Z_7f522914",
+      "metadata_file": "metadata.json",
+      "metadata_sha256": "0f0667e458e310877ccecd1bd9cb91d0a70020fef47b1418fd16874dc61c2629"
+    }
+  },
+  "files": {
+    "validation_2025_supervised_metrics.csv": {
+      "source_run": "N17",
+      "source_file": "outputs/models/hybrid_validation/20261129T215757Z_d1d81aec/metrics.csv",
+      "sha256": "9977b1915634b07e514bd8d47a15222da83a3291d192f332f3086b69893153d8",
+      "label": "2025 validation"
+    },
+    "validation_2025_neural_seed_metrics.csv": {
+      "source_run": "N27_validation",
+      "source_file": "outputs/models/residual_neural_forecasting/20261203T224418Z_00e0017e/seed_metrics.csv",
+      "sha256": "a231bce83814919b74e45d966ffae3485f1491b2ee229322a3b6a15b6266493e",
+      "label": "2025 validation"
+    },
+    "validation_2025_neural_paired_ci.csv": {
+      "source_run": "N27_validation",
+      "source_file": "outputs/models/residual_neural_forecasting/20261203T224418Z_00e0017e/paired_provider_bootstrap.csv",
+      "sha256": "e415c8cca840b71b5b181e7c3e7e7516b4c496c5b9a6e96517df10ddac2799a9",
+      "label": "2025 validation"
+    },
+    "retrospective_2026_neural_seed_metrics.csv": {
+      "source_run": "N27_retrospective",
+      "source_file": "outputs/models/residual_neural_forecasting/20261203T235252Z_a7867899/seed_metrics.csv",
+      "sha256": "5c2990ea21524b1aa6f33d80fda942072fb6764de9f09b41d8ef94da4c6fe96a",
+      "label": "exploratory retrospective, post-selection"
+    },
+    "retrospective_2026_matched_metrics.csv": {
+      "source_run": "N28",
+      "source_file": "outputs/models/neural_retrospective_comparison/20261203T235252Z_a7867899/matched_metrics.csv",
+      "sha256": "b032cf8e096ae5f8eed1eba30fdbd7deeaf3ec1d74f8f6d36e639e0bf35d01d7",
+      "label": "exploratory retrospective, post-selection"
+    },
+    "retrospective_2026_paired_ci.csv": {
+      "source_run": "N28",
+      "source_file": "outputs/models/neural_retrospective_comparison/20261203T235252Z_a7867899/paired_comparisons.csv",
+      "sha256": "818d6144cab1568ea96c7a7426948f8ef45c5bb33ec042d16e09b07ba151baa1",
+      "label": "exploratory retrospective, post-selection"
+    },
+    "decision_probability_2026.csv": {
+      "source_run": "N31",
+      "source_file": "outputs/models/decision_probability/20261204T005412Z_7f522914/probability_metrics.csv",
+      "sha256": "092716b037850f91ef2a9a9f5c1adf147c4902f5041bbee8552852cd6dfdbfec",
+      "label": "exploratory retrospective; hypothetical event thresholds"
+    },
+    "expected_utility_policy_2026.csv": {
+      "source_run": "N31",
+      "source_file": "outputs/models/decision_probability/20261204T005412Z_7f522914/hypothetical_policy_metrics.csv",
+      "sha256": "8ced2b24dbfed4ed4a12375e6f100b149a1f2c8787bdcafc782ed9be239b82d9",
+      "label": "exploratory retrospective; hypothetical utilities"
+    },
+    "hypothetical_utility_matrix.csv": {
+      "source_run": "N30",
+      "source_file": "outputs/models/expected_utility/20261204T005509Z_b1bd1919/utility_matrix.csv",
+      "sha256": "7721b1f724e699148f573531e5b99829c13f1f6ecd20c1f302e7e65f18ab8615",
+      "label": "hypothetical utilities"
+    },
+    "headline_mae.csv": {
+      "source_run": "derived from the exported copies and results/v14",
+      "sha256": "db64475d518350bcb576427763ad2ed583123eed9a6bc7971e47574facb75574",
+      "label": "2025 validation and exploratory 2026 retrospective, post-selection"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+name: N15 cluster selection checks
+on:
+  push:
+    branches: [feature/unsupervised-learning]
+    paths:
+      - 'src/models/cluster_selection.py'
+      - 'notebooks/15_cluster_selection.ipynb'
+      - 'tests/test_cluster_selection.py'
+      - '.github/workflows/n15-selection.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  selection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: python -m pip install 'pandas>=2.2,<3' 'pytest>=8,<10' 'nbformat>=5.9,<6'
+      - name: Validate notebook structure and compile cells
+        run: |
+          python - <<'PY'
+          import nbformat
+          nb = nbformat.read('notebooks/15_cluster_selection.ipynb', as_version=4)
+          nbformat.validate(nb)
+          for cell in nb.cells:
+              if cell.cell_type == 'code':
+                  compile(cell.source, '<notebook>', 'exec')
+          PY
+      - name: Run selection checks
+        run: python -m pytest -q tests/test_cluster_selection.py -rs

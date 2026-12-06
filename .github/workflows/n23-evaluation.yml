@@ -1,0 +1,43 @@
+name: N23 decision evaluation checks
+on:
+  push:
+    branches: [feature/unsupervised-learning]
+    paths:
+      - 'evaluation/**'
+      - 'knowledge_base/**'
+      - 'src/models/decision_evaluation.py'
+      - 'src/models/inference_engine.py'
+      - 'src/models/scenario_engine.py'
+      - 'src/models/knowledge_base.py'
+      - 'tests/test_decision_evaluation.py'
+      - 'notebooks/23_decision_evaluation.ipynb'
+      - 'requirements-n23.txt'
+      - '.github/workflows/n23-evaluation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      N23_CI: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-n23.txt
+      - run: python -m pytest -q tests/test_knowledge_base.py tests/test_inference_engine.py tests/test_decision_evaluation.py -rs
+      - name: Validate and execute notebook code cells
+        run: |
+          python - <<'PY'
+          import nbformat
+          nb=nbformat.read('notebooks/23_decision_evaluation.ipynb',as_version=4)
+          nbformat.validate(nb)
+          ns={'__name__':'__main__'}
+          for cell in nb.cells:
+              if cell.cell_type=='code':
+                  exec(compile(cell.source,'<notebook>','exec'),ns)
+          PY
